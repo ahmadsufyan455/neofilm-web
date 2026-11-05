@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "build": 3,
+  "version": "1.2.0",
+  "build": 4,
   "downloadURL": "https://app.lemonsqueezy.com/my-orders",
-  "releaseNotes": "added text overlays and improved stability"
+  "releaseNotes": "Fixed exhibition border overlap and improved label line spacing."
 }
