@@ -47,11 +47,11 @@ const macApplicationSchema = {
   name: 'NeoFilm Lab',
   alternateName: 'NeoFilm Lab for macOS',
   description:
-    'Native macOS photo editor and film-recipe workbench for the NeoFilm ecosystem. Develop camera RAW and high-resolution photos with 39+ film stocks, real-time Metal GPU grading, and QR recipe sync to iPhone and Android.',
+    'Native macOS photo editor and film-recipe workbench for the NeoFilm ecosystem. Develop camera RAW and high-resolution photos with 40+ film stocks, real-time Metal GPU grading, and QR recipe sync to iPhone and Android.',
   applicationCategory: 'PhotographyApplication',
   operatingSystem: 'macOS 14.0 or later',
-  softwareVersion: siteConfig.stores.macLab.version,
   url: `${siteConfig.url}/lab/`,
+  downloadUrl: siteConfig.stores.macLab.url,
   image: `${siteConfig.url}/images/og/og-lab.jpg`,
   screenshot: [
     `${siteConfig.url}/images/lab/lab-workbench-hero.webp`,
@@ -63,7 +63,7 @@ const macApplicationSchema = {
     price: siteConfig.stores.macLab.price.replace('$', ''),
     priceCurrency: 'USD',
     availability: 'https://schema.org/InStock',
-    url: `${siteConfig.url}/lab/#buy`,
+    url: siteConfig.stores.macLab.url,
   },
   author: {
     '@type': 'Organization',

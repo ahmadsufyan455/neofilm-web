@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
 import { siteConfig } from '../config/site';
 
 const breadcrumbs = [
@@ -11,12 +12,12 @@ const faqItems = [
   {
     question: 'Is NeoFilm Lab a subscription or a one-time purchase?',
     answer:
-      'NeoFilm Lab is normally a $9.99 one-time purchase, currently $5.99 with 40% launch discount code NEOFILM40 (auto-applied at checkout). There are no recurring subscriptions—you receive a perpetual license key by email immediately after checkout.',
+      'NeoFilm Lab is a $9.99 one-time purchase on the Mac App Store. There are no recurring subscriptions—buy it once with your Apple Account and keep it.',
   },
   {
-    question: 'How many Macs can I activate with one license?',
+    question: 'Can I use NeoFilm Lab on multiple Macs?',
     answer:
-      'One license key can be active on up to two Macs at the same time (for example, your studio Mac desktop and your MacBook). You can deactivate a Mac anytime from NeoFilm Lab → Settings to move your activation slot to a new computer.',
+      'Yes. Because NeoFilm Lab is distributed through the Mac App Store, you can install and use it on any Mac signed in with your Apple Account—no license keys or manual deactivation required.',
   },
   {
     question: 'Are recipes created in NeoFilm Lab compatible with iPhone and Android?',
@@ -31,14 +32,14 @@ const faqItems = [
   {
     question: 'Does NeoFilm Lab work offline?',
     answer:
-      'Yes. All RAW decoding and Metal GPU color grading run 100% locally on your Mac. Once your license key is activated, NeoFilm Lab caches your activation securely in the macOS Keychain for offline work.',
+      'Yes. All RAW decoding and Metal GPU color grading run 100% locally on your Mac with zero cloud uploads or internet connection required.',
   },
 ];
 ---
 
 <BaseLayout
   title="NeoFilm Lab for macOS – Analog Film Color Grading & RAW Workbench"
-  description="Craft your signature film look on macOS. Develop RAW and high-resolution photos with 39+ film stocks, real-time Metal GPU grading, and instant QR recipe sync to iPhone and Android. $9.99 one-time purchase."
+  description="Craft your signature film look on macOS. Develop RAW and high-resolution photos with 40+ film stocks, real-time Metal GPU grading, and instant QR recipe sync to iPhone and Android. $9.99 one-time purchase."
   canonicalPath="/lab/"
   ogImage="/images/og/og-lab.jpg"
   ogImageAlt="NeoFilm Lab for macOS – Analog Film Color Grading and RAW Workbench"
@@ -50,34 +51,32 @@ const faqItems = [
   <section class="lab-hero">
     <div class="container">
       <div class="hero-header">
-        <div class="badge-row">
-          <span class="eyebrow">NeoFilm Lab for macOS</span>
-          <span class="version-pill">v{siteConfig.stores.macLab.version} · Universal Mac App</span>
-        </div>
+        <span class="eyebrow">NeoFilm Lab for macOS</span>
         <h1>Craft your signature film look <em>on Mac.</em></h1>
         <p class="lead">
-          The native macOS photo editor and film-recipe workbench for the NeoFilm ecosystem.
-          Grade camera RAW and high-resolution frames at 60fps with Metal, then sync your custom recipes straight to your phone via QR.
+          A fast, focused film darkroom for Mac. Shape authentic film color and carry your custom looks straight to your phone.
         </p>
 
         <div class="cta-group">
           <a
-            href={siteConfig.stores.macLab.checkoutUrl}
-            class="btn-buy"
+            href={siteConfig.stores.macLab.url}
+            class="mac-store-badge"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Download NeoFilm Lab on the Mac App Store"
           >
-            <span>Buy NeoFilm Lab</span>
-            <span class="price-tag">
-              <s class="price-strike">{siteConfig.stores.macLab.originalPrice}</s>
-              <span class="price-current">{siteConfig.stores.macLab.price}</span>
-            </span>
+            <img
+              src="/images/badges/download_on_mac_app_store.png"
+              alt="Download on the Mac App Store"
+              width="204"
+              height="52"
+              decoding="async"
+            />
           </a>
-          <a href="#workflow" class="btn-secondary">Explore the Workbench</a>
         </div>
 
         <p class="hero-meta">
-          <span class="discount-pill">40% OFF with code NEOFILM40</span> · One-time purchase · 2 Macs per license · {siteConfig.stores.macLab.minTarget}
+          One-time purchase ({siteConfig.stores.macLab.price}) · Mac App Store · {siteConfig.stores.macLab.minTarget}
         </p>
       </div>
 
@@ -90,7 +89,7 @@ const faqItems = [
           fetchpriority="high"
         />
         <figcaption class="showcase-bar">
-          <span><strong>39+</strong> Film Stocks</span>
+          <span><strong>40+</strong> Film Stocks</span>
           <span class="dot">·</span>
           <span><strong>RAW / DNG / HEIC / TIFF</strong> Support</span>
           <span class="dot">·</span>
@@ -112,7 +111,7 @@ const faqItems = [
           Press <kbd>\</kbd> or drag the interactive split wipe to compare your ungraded camera RAW against your developed film stock in real time.
         </p>
         <ul class="feature-list">
-          <li><strong>39+ calibrated film stocks</strong> across Warm &amp; Golden, Daylight &amp; Cinema, Cool &amp; Slide, Black &amp; White, and Experimental categories</li>
+          <li><strong>40+ calibrated film stocks</strong> across Warm &amp; Golden, Daylight &amp; Cinema, Cool &amp; Slide, Black &amp; White, and Experimental categories</li>
           <li><strong>Full tonal &amp; color precision:</strong> Exposure, Contrast, Highlights, Shadows, Whites, Blacks, White Balance (Kelvin &amp; Tint), Vibrance, and Saturation</li>
           <li><strong>8-Channel HSL Color Mixer &amp; Split Toning:</strong> Shape individual hue, saturation, and luminance bands plus shadow/highlight color balance</li>
           <li><strong>Parametric Tone Curves:</strong> Sculpt film toe and shoulder roll-off with tactile precision</li>
@@ -196,29 +195,29 @@ const faqItems = [
         <article class="card">
           <span class="card-number">06</span>
           <h3>100% Local &amp; Private</h3>
-          <p>Your photos never leave your Mac. Zero cloud uploads, no mandatory accounts, and full offline editing once activated.</p>
+          <p>Your photos never leave your Mac. Zero cloud uploads, no mandatory accounts, and full offline editing out of the box.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Pricing & License Section -->
+  <!-- Pricing Section -->
   <section class="section buy-section" id="buy" aria-labelledby="pricing-title">
     <div class="container pricing-grid">
       <div class="pricing-copy">
-        <span class="eyebrow">Launch Celebration Offer</span>
+        <span class="eyebrow">Mac App Store</span>
         <h2 id="pricing-title">Pay once. Own your darkroom.</h2>
         <p class="lead">
-          No monthly subscriptions. Get NeoFilm Lab for just <strong>{siteConfig.stores.macLab.price}</strong> <s class="copy-strike">{siteConfig.stores.macLab.originalPrice}</s> with 40% launch discount code <strong>NEOFILM40</strong> auto-applied.
+          No monthly subscriptions. Purchase NeoFilm Lab once on the Mac App Store for <strong>{siteConfig.stores.macLab.price}</strong> and use it across your Macs.
         </p>
         <div class="ownership-highlights">
           <div>
-            <strong>2 Active Macs Included</strong>
-            <p>Install on both your desktop Mac and your MacBook with a single license key. Deactivate and transfer anytime inside Settings.</p>
+            <strong>All Your Macs Included</strong>
+            <p>Install on your studio Mac desktop and your MacBook using your Apple Account—no license keys to track or transfer.</p>
           </div>
           <div>
-            <strong>Notarized by Apple</strong>
-            <p>Signed with Developer ID and notarized by Apple for macOS 14 Sonoma and later (Universal binary for Apple Silicon &amp; Intel).</p>
+            <strong>Signed &amp; Delivered by Apple</strong>
+            <p>Sandboxed and distributed natively on the Mac App Store with automatic updates for macOS 14 Sonoma and later (Apple Silicon &amp; Intel).</p>
           </div>
         </div>
       </div>
@@ -226,38 +225,44 @@ const faqItems = [
       <div class="pricing-card">
         <div class="pricing-card-top">
           <div>
-            <span class="plan-label">Direct License · macOS</span>
+            <span class="plan-label">Mac App Store · macOS</span>
             <h3>NeoFilm Lab</h3>
           </div>
           <div class="price-block">
             <div class="price-row">
-              <span class="price-strike-large">{siteConfig.stores.macLab.originalPrice}</span>
               <span class="price-amount">{siteConfig.stores.macLab.price}</span>
             </div>
-            <span class="price-term">one-time · 40% launch discount auto-applied</span>
+            <span class="price-term">one-time purchase</span>
           </div>
         </div>
 
         <ul class="feature-list">
-          <li>Full access to all 39+ film stocks &amp; optical tools</li>
+          <li>Full access to all 40+ film stocks &amp; optical tools</li>
           <li>Unlimited custom film recipes &amp; QR Recipe Card sync</li>
           <li>Full-resolution RAW, JPEG, HEIC &amp; TIFF development</li>
           <li>Studio framing, borders &amp; EXIF metadata stamps</li>
-          <li>License key valid for <strong>2 Macs</strong> simultaneously</li>
-          <li>Free 1.x updates via built-in <em>Check for Updates…</em></li>
+          <li>Use across your Macs with your Apple Account</li>
+          <li>Automatic updates via the Mac App Store</li>
         </ul>
 
         <div class="pricing-actions">
           <a
-            href={siteConfig.stores.macLab.checkoutUrl === '#buy' ? `mailto:${siteConfig.supportEmail}?subject=NeoFilm%20Lab%20for%20macOS%20License` : siteConfig.stores.macLab.checkoutUrl}
-            class="btn-buy full-width"
+            href={siteConfig.stores.macLab.url}
+            class="mac-store-badge"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Download NeoFilm Lab on the Mac App Store"
           >
-            <span>Buy License Key — {siteConfig.stores.macLab.price} <s class="btn-strike">{siteConfig.stores.macLab.originalPrice}</s></span>
+            <img
+              src="/images/badges/download_on_mac_app_store.png"
+              alt="Download on the Mac App Store"
+              width="204"
+              height="52"
+              decoding="async"
+            />
           </a>
           <p class="checkout-note">
-            40% discount code <strong>NEOFILM40</strong> is automatically applied at checkout. Instant DMG download and license key delivered by email.
+            One-time purchase on the Mac App Store. Local pricing may vary by region.
           </p>
         </div>
       </div>
@@ -268,17 +273,10 @@ const faqItems = [
   <section class="section faq-section" aria-labelledby="lab-faq-title">
     <div class="container faq-grid">
       <div class="section-heading">
-        <span class="eyebrow">Questions &amp; Licensing</span>
+        <span class="eyebrow">Questions &amp; Details</span>
         <h2 id="lab-faq-title">Everything you need to know.</h2>
       </div>
-      <div class="faq-list">
-        {faqItems.map((item) => (
-          <details>
-            <summary>{item.question}</summary>
-            <p>{item.answer}</p>
-          </details>
-        ))}
-      </div>
+      <FaqAccordion items={faqItems} idPrefix="lab-faq" />
     </div>
   </section>
 </BaseLayout>
@@ -294,25 +292,8 @@ const faqItems = [
     margin-inline: auto;
     text-align: center;
   }
-  .badge-row {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .version-pill {
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--color-text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-  }
   .hero-header h1 {
-    margin-bottom: 20px;
+    margin: 16px 0 20px;
     font-size: clamp(2.1rem, 6vw, 4.7rem);
   }
   .hero-header h1 em {
@@ -330,54 +311,24 @@ const faqItems = [
     justify-content: center;
     gap: 14px;
   }
-  .btn-buy {
-    min-height: 50px;
+  .mac-store-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: 0 24px;
-    border-radius: 11px;
-    background: var(--color-accent);
-    color: #fff;
-    font-weight: 760;
-    font-size: 0.98rem;
-    box-shadow: 0 14px 34px rgba(255, 85, 0, 0.28);
-    transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    transition: transform var(--transition-fast), filter var(--transition-fast);
   }
-  .btn-buy:hover {
-    color: #fff;
-    background: var(--color-accent-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 18px 40px rgba(255, 85, 0, 0.36);
+  .mac-store-badge:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
   }
-  .price-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 9px;
-    border-radius: 6px;
-    background: rgba(0, 0, 0, 0.26);
-    font-family: var(--font-mono);
-    font-size: 0.86rem;
-  }
-  .price-strike {
-    text-decoration: line-through;
-    opacity: 0.65;
-    font-size: 0.82em;
-  }
-  .price-current {
-    font-weight: 800;
-    color: #fff;
-  }
-  .discount-pill {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(255, 85, 0, 0.16);
-    border: 1px solid rgba(255, 85, 0, 0.35);
-    color: var(--color-accent-hover);
-    font-weight: 700;
+  .mac-store-badge img {
+    height: 52px;
+    width: auto;
+    display: block;
   }
   .hero-meta {
     margin-top: 16px;
@@ -528,24 +479,6 @@ const faqItems = [
     justify-content: flex-end;
     gap: 10px;
   }
-  .price-strike-large {
-    color: var(--color-text-muted);
-    font-size: 1.5rem;
-    text-decoration: line-through;
-    font-family: var(--font-mono);
-    font-weight: 600;
-  }
-  .copy-strike {
-    color: var(--color-text-muted);
-    text-decoration: line-through;
-    margin-right: 4px;
-  }
-  .btn-strike {
-    text-decoration: line-through;
-    opacity: 0.65;
-    margin-left: 6px;
-    font-weight: 500;
-  }
   .price-amount {
     display: block;
     color: #fff;
@@ -559,12 +492,12 @@ const faqItems = [
     font-size: 0.75rem;
   }
   .pricing-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-top: 28px;
     padding-top: 24px;
     border-top: 1px solid var(--color-seam);
-  }
-  .btn-buy.full-width {
-    width: 100%;
   }
   .checkout-note {
     margin-top: 14px;
@@ -577,22 +510,6 @@ const faqItems = [
     display: grid;
     grid-template-columns: 0.72fr 1.28fr;
     gap: 70px;
-  }
-  .faq-list {
-    border-top: 1px solid var(--color-seam);
-  }
-  details {
-    border-bottom: 1px solid var(--color-seam);
-  }
-  summary {
-    cursor: pointer;
-    padding: 21px 34px 21px 0;
-    color: white;
-    font-weight: 700;
-  }
-  details p {
-    padding: 0 0 22px;
-    font-size: 0.95rem;
   }
 
   @media (max-width: 900px) {
@@ -614,14 +531,6 @@ const faqItems = [
   }
 
   @media (max-width: 640px) {
-    .cta-group {
-      flex-direction: column;
-      width: 100%;
-    }
-    .cta-group .btn-buy,
-    .cta-group .btn-secondary {
-      width: 100%;
-    }
     .showcase-bar {
       font-size: 0.78rem;
       gap: 8px 12px;
@@ -640,17 +549,6 @@ const faqItems = [
     }
     .price-row {
       justify-content: flex-start;
-    }
-    .btn-buy.full-width {
-      padding: 0 14px;
-      font-size: 0.92rem;
-    }
-    .btn-buy.full-width span {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
     }
   }
 </style>

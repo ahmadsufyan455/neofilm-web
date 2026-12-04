@@ -51,14 +51,11 @@ export interface SiteConfig {
     macLab: {
       status: 'coming-soon' | 'available';
       title: string;
+      bundleId: string;
+      appId: string;
+      url: string;
       price: string;
-      originalPrice?: string;
-      discountCode?: string;
-      discountPercent?: string;
-      version: string;
       minTarget: string;
-      checkoutUrl: string;
-      ordersUrl: string;
     };
   };
   navigation: NavItem[];
@@ -117,15 +114,12 @@ export const siteConfig: SiteConfig = {
     },
     macLab: {
       status: 'available',
-      title: 'Buy NeoFilm Lab for Mac',
-      price: '$5.99',
-      originalPrice: '$9.99',
-      discountCode: 'NEOFILM40',
-      discountPercent: '40%',
-      version: '1.2.0',
+      title: 'Download on the Mac App Store',
+      bundleId: 'com.zerodev.neofilmlab',
+      appId: '6824910483',
+      url: 'https://apps.apple.com/app/neofilm-lab-film-photo-editor/id6824910483',
+      price: '$9.99',
       minTarget: 'macOS 14.0 (Sonoma) or later · Apple Silicon & Intel',
-      checkoutUrl: 'https://neofilm.lemonsqueezy.com/checkout/buy/8afa2a77-78f9-437f-a66a-c5f7cfc68507?checkout[discount_code]=NEOFILM40',
-      ordersUrl: 'https://app.lemonsqueezy.com/my-orders',
     },
   },
   navigation: [

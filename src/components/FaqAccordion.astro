@@ -1,0 +1,131 @@
+---
+import type { FaqItem } from './JsonLd.astro';
+
+export interface Props {
+  items: FaqItem[];
+  idPrefix?: string;
+}
+
+const { items, idPrefix = 'faq' } = Astro.props;
+---
+
+<div class="faq-list" data-faq-accordion>
+  {items.map((item, index) => (
+    <div class="faq-item" data-open="false">
+      <button
+        type="button"
+        class="faq-trigger"
+        aria-expanded="false"
+        aria-controls={`${idPrefix}-panel-${index}`}
+        id={`${idPrefix}-trigger-${index}`}
+      >
+        <span>{item.question}</span>
+        <svg
+          class="faq-chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6L8 10L12 6"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <div
+        class="faq-panel"
+        id={`${idPrefix}-panel-${index}`}
+        role="region"
+        aria-labelledby={`${idPrefix}-trigger-${index}`}
+      >
+        <div class="faq-panel-inner">
+          <p>{item.answer}</p>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll('[data-faq-accordion] .faq-trigger').forEach((trigger) => {
+    if (trigger.getAttribute('data-faq-bound') === 'true') return;
+    trigger.setAttribute('data-faq-bound', 'true');
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      if (!item) return;
+      const nextOpen = item.getAttribute('data-open') !== 'true';
+      item.setAttribute('data-open', String(nextOpen));
+      trigger.setAttribute('aria-expanded', String(nextOpen));
+    });
+  });
+</script>
+
+<style>
+  .faq-list {
+    border-top: 1px solid var(--color-seam);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-seam);
+  }
+  .faq-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 21px 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: color 180ms ease;
+  }
+  .faq-trigger:hover {
+    color: var(--color-accent-hover);
+  }
+  .faq-chevron {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+  }
+  .faq-trigger:hover .faq-chevron,
+  .faq-item[data-open="true"] .faq-chevron {
+    color: var(--color-accent-hover);
+  }
+  .faq-item[data-open="true"] .faq-chevron {
+    transform: rotate(180deg);
+  }
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease;
+  }
+  .faq-item[data-open="true"] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+  .faq-panel-inner p {
+    padding: 0 0 22px;
+    font-size: 0.95rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-panel,
+    .faq-chevron {
+      transition: none;
+    }
+  }
+</style>

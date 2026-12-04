@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoreBadgeButtons from '../components/StoreBadgeButtons.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
 
 const faqItems = [
   { question: 'Is NeoFilm available for iPhone and Android?', answer: 'Yes. NeoFilm supports iPhone and Android, with the same core camera, recipe, and Darkroom experience on both platforms.' },
@@ -100,9 +101,7 @@ const faqItems = [
   <section class="section faq-section" aria-labelledby="faq-title">
     <div class="container faq-grid">
       <div class="section-heading"><span class="eyebrow">Useful details</span><h2 id="faq-title">Before you download.</h2></div>
-      <div class="faq-list">
-        {faqItems.map((item) => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}
-      </div>
+      <FaqAccordion items={faqItems} idPrefix="home-faq" />
     </div>
   </section>
 
@@ -136,10 +135,6 @@ const faqItems = [
   .pro-card { padding: 34px; border: 1px solid rgba(255,85,0,.35); border-radius: var(--radius-xl); background: linear-gradient(145deg, rgba(255,85,0,.08), transparent), var(--color-surface-chassis); }
   .pro-card p { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-seam); font-size: .78rem; }
   .faq-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 70px; }
-  .faq-list { border-top: 1px solid var(--color-seam); }
-  details { border-bottom: 1px solid var(--color-seam); }
-  summary { cursor: pointer; padding: 21px 34px 21px 0; color: white; font-weight: 700; }
-  details p { padding: 0 0 22px; font-size: .95rem; }
   .final-cta { padding: 100px 0; border-top: 1px solid var(--color-seam); text-align: center; background: radial-gradient(circle, rgba(255,85,0,.1), transparent 65%); }
   .final-cta h2 { margin: 12px 0 15px; }
   .final-cta p { margin-bottom: 28px; }
