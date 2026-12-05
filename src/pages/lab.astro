@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
 import { siteConfig } from '../config/site';
 
 const breadcrumbs = [
@@ -115,8 +116,10 @@ const filmLookSamples = [
           src="/images/lab/lab-workbench-hero.webp"
           alt="NeoFilm Lab 1.3 macOS workbench comparing a Canon EOS R50 CR3 RAW photo before and after Kodachrome '64 with the 2D Tone Pad"
           width="1600"
-          height="953"
+          height="948"
           fetchpriority="high"
+          data-lightbox
+          data-lightbox-caption="NeoFilm Lab Workbench — Before / After split compare with Kodachrome '64 & 2D Tone Pad"
         />
         <figcaption class="showcase-bar">
           <span><strong>40+</strong> Film Stocks</span>
@@ -152,9 +155,11 @@ const filmLookSamples = [
           src="/images/lab/lab-tone-pad.webp"
           alt="NeoFilm Lab 2D Tone Pad and Film Profile controls adjusting Vision Cinema 400D tone depth and palette warmth"
           width="1600"
-          height="802"
+          height="803"
           loading="lazy"
           decoding="async"
+          data-lightbox
+          data-lightbox-caption="2D Tone Pad — Sculpt tone depth, palette warmth, and film intensity live"
         />
       </div>
     </div>
@@ -168,9 +173,11 @@ const filmLookSamples = [
           src="/images/lab/lab-analog-effects.webp"
           alt="NeoFilm Lab Analog Effects panel showing Film Grain, Halation Glow, Black and White Mist diffusion, Starlight, and Light Leaks"
           width="1600"
-          height="802"
+          height="803"
           loading="lazy"
           decoding="async"
+          data-lightbox
+          data-lightbox-caption="Analog Effects — Film Grain, Halation Glow, Black & White Mist, Starlight, and Light Leaks"
         />
       </div>
       <div class="feature-copy">
@@ -209,9 +216,11 @@ const filmLookSamples = [
           src="/images/lab/lab-masking.webp"
           alt="NeoFilm Lab local radial masking with Ruby Overlay and on-canvas handles adjusting riverboat exposure"
           width="1600"
-          height="802"
+          height="803"
           loading="lazy"
           decoding="async"
+          data-lightbox
+          data-lightbox-caption="Local Masking — Radial, Linear & Subject masks with Ruby Overlay and on-canvas handles"
         />
       </div>
     </div>
@@ -225,9 +234,11 @@ const filmLookSamples = [
           src="/images/lab/lab-framing.webp"
           alt="NeoFilm Lab Framing and Borders panel showcasing Classic, Gallery, Polaroid, and Keyline borders with straighten and crop controls"
           width="1600"
-          height="802"
+          height="803"
           loading="lazy"
           decoding="async"
+          data-lightbox
+          data-lightbox-caption="Framing & Borders — Classic, Gallery, Polaroid, and Keyline studio borders"
         />
       </div>
       <div class="feature-copy">
@@ -246,7 +257,7 @@ const filmLookSamples = [
   </section>
 
   <!-- QR Recipe Sync Feature Section -->
-  <section class="section qr-section" aria-labelledby="qr-title">
+  <section class="section" aria-labelledby="qr-title">
     <div class="container feature-split">
       <div class="feature-copy">
         <span class="eyebrow">Desktop-to-Camera Ecosystem</span>
@@ -269,6 +280,8 @@ const filmLookSamples = [
           height="1052"
           loading="lazy"
           decoding="async"
+          data-lightbox
+          data-lightbox-caption="QR Recipe Sync — Share custom film looks straight from Mac to iPhone & Android"
         />
       </div>
     </div>
@@ -288,9 +301,11 @@ const filmLookSamples = [
           src="/images/lab/lab-film-stocks.webp"
           alt="Grid of 40+ NeoFilm Lab analog film stock canisters including Kodachrome 64, Cine 800T, Velvia 50, Gold 200, and Neo Classic 320"
           width="1600"
-          height="788"
+          height="786"
           loading="lazy"
           decoding="async"
+          data-lightbox
+          data-lightbox-caption="40+ Iconic Film Stocks — Color negative, cinema, slide, and monochrome"
         />
       </figure>
 
@@ -301,9 +316,11 @@ const filmLookSamples = [
               src={sample.src}
               alt={sample.alt}
               width="1200"
-              height="591"
+              height="589"
               loading="lazy"
               decoding="async"
+              data-lightbox
+              data-lightbox-caption={`${sample.stock} (${sample.code}) — ${sample.caption}`}
             />
             <figcaption>
               <div class="sample-meta">
@@ -440,6 +457,8 @@ const filmLookSamples = [
       <FaqAccordion items={faqItems} idPrefix="lab-faq" />
     </div>
   </section>
+
+  <ImageLightbox />
 </BaseLayout>
 
 <style>
@@ -499,10 +518,10 @@ const filmLookSamples = [
   }
   .hero-showcase {
     margin-top: clamp(40px, 6vw, 64px);
-    border-radius: var(--radius-xl);
+    border-radius: clamp(10px, 1.4vw, 18px);
     overflow: hidden;
     border: 1px solid rgba(255, 135, 65, 0.28);
-    background: #09090b;
+    background: #141416;
     box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65);
   }
   .hero-showcase img {
@@ -548,7 +567,7 @@ const filmLookSamples = [
     width: 100%;
     height: auto;
     display: block;
-    border-radius: var(--radius-xl);
+    border-radius: clamp(10px, 1.4vw, 16px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
   }
@@ -559,7 +578,7 @@ const filmLookSamples = [
   }
   .stocks-banner {
     margin-bottom: 24px;
-    border-radius: var(--radius-xl);
+    border-radius: clamp(10px, 1.4vw, 16px);
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
@@ -576,7 +595,7 @@ const filmLookSamples = [
   }
   .sample-card {
     margin: 0;
-    border-radius: var(--radius-xl);
+    border-radius: clamp(10px, 1.4vw, 16px);
     overflow: hidden;
     border: 1px solid var(--color-seam);
     background: var(--color-surface-chassis);
