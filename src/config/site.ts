@@ -33,7 +33,6 @@ export interface SiteConfig {
       minTarget: string;
       proEntitlement: string;
       annualProduct: string;
-      monthlyProduct: string;
       lifetimeProduct: string;
     };
     android: {
@@ -45,7 +44,6 @@ export interface SiteConfig {
       minTarget: string;
       proEntitlement: string;
       annualProduct: string;
-      monthlyProduct: string;
       lifetimeProduct: string;
     };
     macLab: {
@@ -77,7 +75,7 @@ export const siteConfig: SiteConfig = {
   formalName: 'NeoFilm - Vintage Film Camera',
   tagline: 'Film-inspired color. Modern control.',
   description:
-    'A vintage film camera and photo editor for Android, iPhone, and macOS, with 40+ film-inspired looks, custom recipes, supported-device manual and RAW capture, and NeoFilm Lab for Mac.',
+    'A vintage film camera and photo editor for Android, iPhone, and macOS, with 40+ film-inspired looks, custom recipes and .cube LUTs, supported-device manual and RAW capture, and NeoFilm Lab for Mac.',
   url: 'https://neofilm.cam',
   supportEmail: 'simpelkode@gmail.com',
   publisher: {
@@ -97,7 +95,6 @@ export const siteConfig: SiteConfig = {
       minTarget: 'iOS 17.0 or later',
       proEntitlement: 'NeoFilm Pro',
       annualProduct: 'com.zerodev.neofilm.pro.annual',
-      monthlyProduct: 'com.zerodev.neofilm.pro.monthly',
       lifetimeProduct: 'com.zerodev.neofilm.pro.lifetime',
     },
     android: {
@@ -109,7 +106,6 @@ export const siteConfig: SiteConfig = {
       minTarget: 'Android 8.0 (Oreo) or later',
       proEntitlement: 'NeoFilm Pro',
       annualProduct: 'neofilm_pro_annual',
-      monthlyProduct: 'neofilm_pro_monthly',
       lifetimeProduct: 'neofilm_pro_lifetime',
     },
     macLab: {
@@ -131,7 +127,7 @@ export const siteConfig: SiteConfig = {
   legal: {
     privacyEffectiveDate: 'August 3, 2026',
     termsEffectiveDate: 'August 3, 2026',
-    lastUpdated: 'October 7, 2026',
+    lastUpdated: 'December 5, 2026',
   },
   seo: {
     primaryPhrase: 'vintage film camera app for Android and iPhone',

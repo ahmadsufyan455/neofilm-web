@@ -2,13 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoreBadgeButtons from '../components/StoreBadgeButtons.astro';
 
-const breadcrumbs = [{ name: 'Home', url: '/' }, { name: 'Film Recipes', url: '/film-recipes/' }];
-const examples = ['Portra Warm 400', 'Tri-X Mono 400', 'Vision Cinema 500T', 'Instant Memory 600', 'Superia 400', 'Amber Transit 200'];
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Film Recipes', url: '/film-recipes/' },
+];
+const examples = [
+  'Portra Warm 400',
+  "Kodachrome '64",
+  'Vision Cinema 400D',
+  'FX Daily 400',
+  'Superia 400',
+  'Instant Memory 600',
+];
 ---
 
 <BaseLayout
-  title="Custom Film Recipes and Vintage Photo Filters – NeoFilm"
-  description="Create custom film recipes in NeoFilm with HSL color, tone, grain, halation, bloom, light leaks, borders and framing. Save or share recipes with QR codes."
+  title="Custom Film Recipes, 2D Tone Pad & .cube 3D LUTs – NeoFilm"
+  description="Create custom film recipes in NeoFilm with the 2D Tone Pad, 8-channel HSL, curves, Mist diffusion, halation, starlight, and custom .cube 3D LUTs. Sync recipes via QR across iPhone, Android, and macOS."
   canonicalPath="/film-recipes/"
   breadcrumbs={breadcrumbs}
 >
@@ -16,7 +26,9 @@ const examples = ['Portra Warm 400', 'Tri-X Mono 400', 'Vision Cinema 500T', 'In
     <div class="container">
       <span class="eyebrow">Custom film recipes</span>
       <h1>Start with a profile. Make the look yours.</h1>
-      <p class="lead">NeoFilm includes 40+ film-inspired looks and a recipe editor for building a consistent visual style across camera and Darkroom photos.</p>
+      <p class="lead">
+        NeoFilm includes 40+ calibrated film looks, custom .cube 3D LUT import, and a deep recipe editor for keeping one signature visual style across live capture, Darkroom, and NeoFilm Lab for macOS.
+      </p>
     </div>
   </header>
 
@@ -24,34 +36,70 @@ const examples = ['Portra Warm 400', 'Tri-X Mono 400', 'Vision Cinema 500T', 'In
     <div class="container recipe-grid">
       <div>
         <span class="eyebrow">Recipe controls</span>
-        <h2>Color, tone, texture, and frame.</h2>
-        <p>Adjust only what matters for your look. Recipes keep these choices together, so you can return to them without rebuilding every edit.</p>
+        <h2>Color, tone, optics, and frame.</h2>
+        <p>
+          Adjust only what matters for your look. Recipes store your film stock, grading, optical effects, and framing together so you can shoot or re-edit consistently without rebuilding every slider.
+        </p>
       </div>
       <div class="control-groups">
-        <article><h3>Color</h3><p>Eight-channel HSL, temperature, tint, vibrance, saturation, and split toning.</p></article>
-        <article><h3>Tone</h3><p>Exposure, contrast, highlights, shadows, whites, blacks, fade, and density.</p></article>
-        <article><h3>Texture</h3><p>Grain, halation, bloom, vignette, light leaks, and dust.</p></article>
-        <article><h3>Frame</h3><p>Borders, aspect ratios, crop, and film-inspired presentation controls.</p></article>
+        <article>
+          <h3>Color</h3>
+          <p>2D Tone Pad, 8-channel HSL, White Balance (Temp &amp; Tint), Vibrance, Saturation, and Split Toning.</p>
+        </article>
+        <article>
+          <h3>Tone &amp; Presence</h3>
+          <p>Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Dehaze, Clarity, Texture, Master &amp; RGB Tone Curves, Fade, and Optical Density.</p>
+        </article>
+        <article>
+          <h3>Optical &amp; Texture</h3>
+          <p>Silver-halide Grain, Halation, Bloom, Black &amp; White Mist diffusion, Starlight diffraction, Vignette, Light Leaks, and Dust.</p>
+        </article>
+        <article>
+          <h3>LUTs &amp; Frame</h3>
+          <p>Custom .cube 3D LUT import (up to 20 MB), 0–150% Film Intensity, print borders, aspect ratios, crop/straighten, and custom stamps.</p>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container share-grid">
-      <div class="share-card"><span>01</span><h3>Create</h3><p>Choose a profile and tune it in the recipe editor.</p></div>
-      <div class="share-card"><span>02</span><h3>Save</h3><p>Name the recipe and keep it ready for future photos.</p></div>
-      <div class="share-card"><span>03</span><h3>Share</h3><p>Export a QR code so another NeoFilm user can import the settings.</p></div>
+      <div class="share-card">
+        <span>01</span>
+        <h3>Create</h3>
+        <p>Choose one of 40+ film stocks—or import a .cube 3D LUT—and dial it in live with the 2D Tone Pad and recipe sliders.</p>
+      </div>
+      <div class="share-card">
+        <span>02</span>
+        <h3>Save</h3>
+        <p>Name your recipe and keep it ready in your film shelf for both the live viewfinder and Darkroom editing.</p>
+      </div>
+      <div class="share-card">
+        <span>03</span>
+        <h3>Share &amp; Sync</h3>
+        <p>Generate a scannable QR Recipe Card to share with friends or sync 1:1 with <a href="/lab/" class="inline-link">NeoFilm Lab for macOS</a>. (Custom .cube LUT recipes stay local to your device.)</p>
+      </div>
     </div>
   </section>
 
   <section class="section examples-section">
     <div class="container examples-grid">
-      <div><span class="eyebrow">A few current profiles</span><h2>Designed as starting points.</h2><p>Names and availability may evolve as NeoFilm adds and refines its collection.</p></div>
+      <div>
+        <span class="eyebrow">A few current profiles</span>
+        <h2>Designed as starting points.</h2>
+        <p>Names and availability may evolve as NeoFilm adds and refines its collection.</p>
+      </div>
       <ul>{examples.map((name) => <li>{name}</li>)}</ul>
     </div>
   </section>
 
-  <section class="recipes-cta"><div class="container-narrow"><h2>Build a reusable look.</h2><p>Get NeoFilm for Android or iPhone.</p><StoreBadgeButtons size="large" alignment="center" /></div></section>
+  <section class="recipes-cta">
+    <div class="container-narrow">
+      <h2>Build a reusable look.</h2>
+      <p>Get NeoFilm for Android or iPhone.</p>
+      <StoreBadgeButtons size="large" alignment="center" />
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -61,6 +109,7 @@ const examples = ['Portra Warm 400', 'Tri-X Mono 400', 'Vision Cinema 500T', 'In
   .control-groups article, .share-card { padding: 24px; border: 1px solid var(--color-seam); border-radius: var(--radius-lg); background: var(--color-surface-chassis); }
   .control-groups h3, .share-card h3 { margin-bottom: 8px; }
   .control-groups p, .share-card p { font-size: .92rem; }
+  .inline-link { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
   .share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .share-card span { display: block; margin-bottom: 40px; color: var(--color-accent); font-family: var(--font-mono); font-size: .72rem; }
   .examples-grid ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

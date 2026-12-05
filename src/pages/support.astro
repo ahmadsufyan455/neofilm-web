@@ -3,48 +3,135 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import { siteConfig } from '../config/site';
 
-const breadcrumbs = [{ name: 'Home', url: '/' }, { name: 'Support', url: '/support/' }];
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Support', url: '/support/' },
+];
+
 const faqItems = [
-  { question: 'Why is RAW capture unavailable?', answer: 'DNG RAW depends on the camera sensor and Android camera capabilities reported by your device. Some lenses or devices may support JPEG capture only.' },
-  { question: 'How do I restore NeoFilm Pro?', answer: 'Open the Pro screen in NeoFilm and choose Restore Purchases while signed in to the same store account used for the original purchase.' },
-  { question: 'Where are my custom recipes stored?', answer: 'Recipes and settings are stored on your device. Android system backup may include eligible app data when backup is enabled for your Google account.' },
-  { question: 'Why does NeoFilm request location access?', answer: 'Location is optional and can be used for city labels or photo metadata. Camera and editing features continue to work when location access is denied.' },
-  { question: 'Does NeoFilm support iPhone and Android?', answer: 'Yes. NeoFilm supports iPhone and Android. Camera capabilities such as RAW and manual controls depend on the device hardware.' },
+  {
+    question: 'Why is RAW capture unavailable?',
+    answer:
+      'Bayer DNG RAW capture requires NeoFilm Pro and is turned off by default—switch Image Format from JPEG to RAW in Settings (Mechanics) → Capture Engine. Availability also depends on your iPhone or Android sensor and active lens; front cameras and some telephoto or auxiliary lenses support JPEG capture only.',
+  },
+  {
+    question: 'Where are my RAW (DNG) digital negatives saved?',
+    answer:
+      'On Android, RAW DNG files are saved to Pictures/NeoFilm and registered with your system gallery. On iPhone, when Auto-Save to Gallery is enabled, RAW DNG files are saved in Photos and added to the Neofilm album.',
+  },
+  {
+    question: 'How do I restore NeoFilm Pro?',
+    answer:
+      'Tap RESTORE in the bottom footer of Settings (Mechanics) or at the bottom of the NeoFilm Pro paywall while signed in to the same Apple Account or Google Play account used for the original purchase.',
+  },
+  {
+    question: 'What happens to my photos if I cancel my Pro subscription?',
+    answer:
+      'All photos saved to your phone’s gallery or NeoFilm Studio remain yours forever. NeoFilm never locks, watermarks, or deletes your exported photos.',
+  },
+  {
+    question: 'Where are my custom recipes stored, and how do I share them?',
+    answer:
+      'Recipes and settings are stored locally on your device, and standard iCloud or Android device backup may include eligible app data when enabled. You can share or back up custom recipes anytime using QR Recipe Cards—which also sync 1:1 with NeoFilm Lab for macOS. Note that custom .cube 3D LUT recipes stay local and cannot be shared via QR code.',
+  },
+  {
+    question: 'Does one purchase work across Android, iPhone, and Mac?',
+    answer:
+      'Purchases are billed and managed separately by each store: Google Play for Android, the App Store for iPhone, and the Mac App Store for NeoFilm Lab ($9.99 one-time). Restoring a purchase unlocks it on devices signed in to that same store account, while custom recipes sync freely across all three platforms via QR codes.',
+  },
+  {
+    question: 'Why does NeoFilm request location access?',
+    answer:
+      'Location is optional and is used only to stamp city names on film frame borders and record location EXIF metadata. Camera, recipe, and Darkroom features continue to work normally without it.',
+  },
 ];
 ---
 
 <BaseLayout
-  title="NeoFilm Support – Help, Permissions and Purchase Restore"
-  description="Get help with NeoFilm camera permissions, supported-device RAW capture, photo access, location labels, subscriptions and restoring purchases."
+  title="NeoFilm Support – Help, RAW Setup, Permissions & Restore"
+  description="Get help with NeoFilm on Android and iPhone: permissions, Bayer DNG RAW capture, custom .cube LUTs, recipe storage, subscriptions, and restoring purchases."
   canonicalPath="/support/"
   breadcrumbs={breadcrumbs}
   faqItems={faqItems}
 >
-  <header class="page-hero"><div class="container"><span class="eyebrow">Support</span><h1>Quick answers, without the manual.</h1><p class="lead">Start with the common fixes below. If you still need help, email us with your device model, operating-system version, and a short description of the issue.</p><div class="page-links"><a class="btn-primary" href={`mailto:${siteConfig.supportEmail}`}>Email support</a></div></div></header>
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Support</span>
+      <h1>Quick answers, without the manual.</h1>
+      <p class="lead">
+        Start with the common fixes below. If you still need help, email us with your device model, operating-system version, and a short description of the issue.
+      </p>
+      <div class="page-links">
+        <a class="btn-primary" href={`mailto:${siteConfig.supportEmail}`}>Email support</a>
+      </div>
+    </div>
+  </header>
 
   <section class="section">
     <div class="container support-grid">
       <aside>
-        <a href="#permissions">Permissions</a><a href="#purchases">Purchases</a><a href="#faq">Common questions</a>
+        <a href="#permissions">Permissions</a>
+        <a href="#camera-raw">RAW &amp; LUTs</a>
+        <a href="#purchases">Purchases</a>
+        <a href="#faq">Common questions</a>
       </aside>
       <div class="support-content">
         <section id="permissions">
-          <span class="eyebrow">Permissions</span><h2>Camera, photos, and optional location.</h2>
+          <span class="eyebrow">Permissions</span>
+          <h2>Camera, photos, and optional location.</h2>
           <div class="help-cards">
-            <article><h3>Camera</h3><p>Required to use the NeoFilm viewfinder and capture photos. Enable it in your device’s app settings if the preview is unavailable.</p></article>
-            <article><h3>Photos and storage</h3><p>Used when you import an existing image or save an export. On newer systems, you can limit access to selected photos.</p></article>
-            <article><h3>Location</h3><p>Optional. Used for location-based labels or metadata when you choose to enable it. NeoFilm remains usable without it.</p></article>
+            <article>
+              <h3>Camera</h3>
+              <p>Required to use the NeoFilm viewfinder and capture photos. Enable it in your device’s app settings if the preview is unavailable.</p>
+            </article>
+            <article>
+              <h3>Photos and storage</h3>
+              <p>Used to save developed photos and RAW negatives to your gallery or Photos library and to import existing images into the Darkroom. On newer iOS and Android systems, you can limit access to selected photos.</p>
+            </article>
+            <article>
+              <h3>Location</h3>
+              <p>Optional. Enables city stamps on film frame borders and location EXIF metadata when you choose to turn it on. NeoFilm remains fully usable without it.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="camera-raw">
+          <span class="eyebrow">Camera, RAW &amp; LUTs</span>
+          <h2>Capture setup and file notes.</h2>
+          <div class="help-cards">
+            <article>
+              <h3>Enabling Bayer DNG RAW</h3>
+              <p>RAW capture is a NeoFilm Pro feature and starts in JPEG mode by default. Open <strong>Settings (Mechanics) → Capture Engine → Image Format</strong> and switch to <strong>RAW</strong>. Front cameras and some telephoto lenses remain JPEG-only depending on hardware support.</p>
+            </article>
+            <article>
+              <h3>Advanced Controls &amp; Manual Focus</h3>
+              <p>Advanced Controls (manual exposure, HDR, focus peaking, and live histogram) are on by default and can be toggled in Settings. RAW capture and Manual Focus are controlled independently so they stay out of your way until needed.</p>
+            </article>
+            <article>
+              <h3>Importing custom .cube 3D LUTs</h3>
+              <p>NeoFilm Pro supports standard 3D <code>.cube</code> LUT files up to 20 MB. Custom LUT recipes are stored locally on your device and cannot be encoded into QR Recipe Cards.</p>
+            </article>
           </div>
         </section>
 
         <section id="purchases">
-          <span class="eyebrow">NeoFilm Pro</span><h2>Manage purchases through your store account.</h2>
-          <p>Prices, trial eligibility, renewal details, and available products appear in the app before purchase. Billing and cancellation are managed through Google Play or Apple. RevenueCat helps NeoFilm validate access to Pro features.</p>
-          <ul class="feature-list"><li>Use Restore Purchases after reinstalling or changing devices.</li><li>Confirm you are signed in to the original store account.</li><li>Manage or cancel a subscription in your store account settings.</li><li>Contact support if access is not restored after the store confirms the purchase.</li></ul>
+          <span class="eyebrow">NeoFilm Pro</span>
+          <h2>Manage purchases through your store account.</h2>
+          <p>
+            NeoFilm Pro is offered as an Annual Pass (with an eligible free trial) or a Lifetime one-time purchase. Prices, trial eligibility, and renewal terms appear in the app before purchase. Billing and cancellation are managed through Google Play or the Apple App Store, with RevenueCat validating Pro access.
+          </p>
+          <ul class="feature-list">
+            <li>Tap <strong>RESTORE</strong> at the bottom of Settings (Mechanics) or the Pro paywall after reinstalling or switching devices on the same platform.</li>
+            <li>Confirm you are signed in to the original Google Play account or Apple Account used for the purchase.</li>
+            <li>Manage or cancel an Annual Pass anytime in your Google Play or App Store subscription settings—your exported photos remain yours forever.</li>
+            <li>Android, iPhone, and NeoFilm Lab for macOS are purchased separately through their respective stores, while custom recipes sync freely via QR codes.</li>
+            <li>Contact support if access is not restored after the store confirms the purchase.</li>
+          </ul>
         </section>
 
         <section id="faq">
-          <span class="eyebrow">FAQ</span><h2>Common questions.</h2>
+          <span class="eyebrow">FAQ</span>
+          <h2>Common questions.</h2>
           <FaqAccordion items={faqItems} idPrefix="support-faq" />
         </section>
       </div>
@@ -62,6 +149,9 @@ const faqItems = [
   .help-cards article { padding: 22px 24px; border: 1px solid var(--color-seam); border-radius: var(--radius-lg); background: var(--color-surface-chassis); }
   .help-cards h3 { margin-bottom: 6px; }
   .help-cards p { font-size: .94rem; }
+  .help-cards strong { color: var(--color-text-primary); }
+  .help-cards code { font-family: var(--font-mono); font-size: .86em; color: var(--color-text-primary); }
   #purchases > p { margin-bottom: 24px; }
-  @media (max-width: 700px) { .support-grid { grid-template-columns: 1fr; } aside { position: static; grid-template-columns: repeat(3, 1fr); gap: 8px; } aside a { text-align: center; border: 1px solid var(--color-seam); border-radius: 7px; font-size: .78rem; } }
+  #purchases strong { color: var(--color-text-primary); }
+  @media (max-width: 700px) { .support-grid { grid-template-columns: 1fr; } aside { position: static; grid-template-columns: repeat(2, 1fr); gap: 8px; } aside a { text-align: center; border: 1px solid var(--color-seam); border-radius: 7px; font-size: .8rem; } }
 </style>

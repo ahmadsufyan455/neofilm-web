@@ -2,18 +2,35 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoreBadgeButtons from '../components/StoreBadgeButtons.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import { siteConfig } from '../config/site';
 
 const faqItems = [
-  { question: 'Is NeoFilm available for iPhone and Android?', answer: 'Yes. NeoFilm supports iPhone and Android, with the same core camera, recipe, and Darkroom experience on both platforms.' },
-  { question: 'Can NeoFilm capture RAW photos?', answer: 'NeoFilm can capture DNG RAW files on supported devices and sensors. Hardware capabilities vary by device.' },
-  { question: 'Does NeoFilm upload my photos?', answer: 'Photo capture and editing happen on your device. NeoFilm does not upload your photo library to NeoFilm-operated servers.' },
-  { question: 'What is included with NeoFilm Pro?', answer: 'NeoFilm Pro unlocks the complete profile collection and advanced tools such as supported-device manual and RAW capture, custom recipes, and unlimited batch export. Available products and trials are shown in the app.' },
+  {
+    question: 'Is NeoFilm available for iPhone and Android?',
+    answer:
+      'Yes. NeoFilm supports iPhone (iOS 17+) and Android (Android 8.0+), with the same core camera, recipe, Darkroom, and Studio experience on both platforms—plus NeoFilm Lab for macOS.',
+  },
+  {
+    question: 'Can NeoFilm capture and edit RAW photos?',
+    answer:
+      'Yes. With NeoFilm Pro on supported devices and sensors, you can capture Bayer DNG RAW files and re-develop captured or imported RAW photos in linear space inside the Darkroom. Hardware capabilities vary by device and lens.',
+  },
+  {
+    question: 'Does NeoFilm upload my photos?',
+    answer:
+      'Photo capture, RAW development, and editing run 100% on your device. NeoFilm does not upload your photo library to NeoFilm-operated servers.',
+  },
+  {
+    question: 'What is included with NeoFilm Pro?',
+    answer:
+      'NeoFilm Pro unlocks all 40+ film stocks, Darkroom film swapping, Body Shop camera customization, Bayer DNG RAW capture, manual focus and exposure, custom .cube 3D LUT import, unlimited custom recipes, and unlimited batch export. Available as an Annual Pass (with eligible free trial) or Lifetime one-time purchase—exact pricing and terms are shown in the app.',
+  },
 ];
 ---
 
 <BaseLayout
   title="NeoFilm – Vintage Film Camera App for Android & iPhone"
-  description="Capture and edit on Android and iPhone with 40+ film-inspired looks, custom recipes, supported-device manual and RAW controls, and a mobile Darkroom."
+  description="Capture and edit on Android and iPhone with 40+ film-inspired looks, 2D Tone Pad, custom recipes and .cube LUTs, Bayer DNG RAW capture, and a linear-RAW mobile Darkroom."
   canonicalPath="/"
   faqItems={faqItems}
   includeAppSchema={true}
@@ -23,12 +40,20 @@ const faqItems = [
       <div class="hero-copy">
         <span class="eyebrow">Vintage film camera for Android &amp; iPhone</span>
         <h1>Make digital photos feel <em>remembered.</em></h1>
-        <p class="lead">NeoFilm combines a live film-inspired camera, detailed custom recipes, and a focused mobile Darkroom.</p>
+        <p class="lead">
+          NeoFilm combines a live film-inspired camera, detailed custom recipes and 3D LUTs, and a linear-RAW mobile Darkroom.
+        </p>
         <StoreBadgeButtons size="large" />
         <p class="compatibility">Android 8.0+ · iOS 17+ · Camera features vary by device</p>
       </div>
       <div class="hero-image">
-        <img src="/images/samples/sample-portra.jpg" alt="Suspension bridge photo processed with NeoFilm Portra Warm 400" width="1384" height="1024" fetchpriority="high" />
+        <img
+          src="/images/samples/sample-portra.jpg"
+          alt="Suspension bridge photo processed with NeoFilm Portra Warm 400"
+          width="1384"
+          height="1024"
+          fetchpriority="high"
+        />
       </div>
     </div>
   </section>
@@ -43,19 +68,25 @@ const faqItems = [
         <article class="card">
           <span class="card-number">01</span>
           <h3>Film-inspired camera</h3>
-          <p>Preview 40+ color and monochrome looks while you frame, then shoot JPEG or supported-device DNG RAW.</p>
+          <p>
+            Preview 40+ color and monochrome looks live, meter with Matrix or Highlight-Weighted exposure, shoot Double Exposure, and capture JPEG or Bayer DNG RAW on supported sensors.
+          </p>
           <a href="/features/" class="text-link">Explore camera features</a>
         </article>
         <article class="card">
           <span class="card-number">02</span>
-          <h3>Custom film recipes</h3>
-          <p>Tune color, tone, grain, halation, bloom, light leaks, dust, borders, and framing. Share recipes with QR codes.</p>
+          <h3>Custom recipes &amp; 3D LUTs</h3>
+          <p>
+            Sculpt tone with the 2D Tone Pad, 8-channel HSL, curves, grain, halation, Black &amp; White Mist, and starlight—or import custom .cube 3D LUTs and sync recipes via QR.
+          </p>
           <a href="/film-recipes/" class="text-link">Build your look</a>
         </article>
         <article class="card">
           <span class="card-number">03</span>
-          <h3>Mobile Darkroom</h3>
-          <p>Rework photos already on your device and export individual images, film strips, or contact-sheet layouts.</p>
+          <h3>Mobile Darkroom &amp; Studio</h3>
+          <p>
+            Swap film on any past photo, re-develop DNG RAW files in linear space, and export individual frames, 35mm film strips, or multi-layout Studio collages.
+          </p>
           <a href="/darkroom/" class="text-link">Visit the Darkroom</a>
         </article>
       </div>
@@ -70,9 +101,36 @@ const faqItems = [
         <p>Sample photos processed with current NeoFilm profiles.</p>
       </div>
       <div class="sample-grid">
-        <figure><img src="/images/photos/thumbs/NeoFilm_Darkroom_1788072227833.webp" alt="Suramadu Bridge pylon processed with NeoFilm Superia 400" width="750" height="1000" loading="lazy" /><figcaption>Superia 400</figcaption></figure>
-        <figure><img src="/images/photos/thumbs/NeoFilm_Darkroom_1789347946075.webp" alt="Chinatown street market processed with NeoFilm FX Daily 400" width="750" height="1000" loading="lazy" /><figcaption>FX Daily 400</figcaption></figure>
-        <figure><img src="/images/photos/thumbs/NeoFilm_Export_1789347779023.webp" alt="Pastel heritage shophouses processed with NeoFilm FX Daily 400" width="750" height="1000" loading="lazy" /><figcaption>FX Daily 400</figcaption></figure>
+        <figure>
+          <img
+            src="/images/photos/thumbs/NeoFilm_Darkroom_1788072227833.webp"
+            alt="Suramadu Bridge pylon processed with NeoFilm Superia 400"
+            width="750"
+            height="1000"
+            loading="lazy"
+          />
+          <figcaption>Superia 400</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/images/photos/thumbs/NeoFilm_Darkroom_1789347946075.webp"
+            alt="Chinatown street market processed with NeoFilm FX Daily 400"
+            width="750"
+            height="1000"
+            loading="lazy"
+          />
+          <figcaption>FX Daily 400</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/images/photos/thumbs/sample-kgold-img-0464.webp"
+            alt="Street sign and cyclists at Nol Kilometer Yogyakarta processed with NeoFilm Golden Gold 200"
+            width="750"
+            height="1000"
+            loading="lazy"
+          />
+          <figcaption>Golden Gold 200</figcaption>
+        </figure>
       </div>
       <a class="text-link" href="/gallery/">View the gallery</a>
     </div>
@@ -83,24 +141,51 @@ const faqItems = [
       <div>
         <span class="eyebrow">NeoFilm Pro</span>
         <h2 id="pro-title">More control when you want it.</h2>
-        <p class="lead">Unlock the complete profile collection, advanced capture tools, unlimited custom recipes, and unlimited batch export.</p>
+        <p class="lead">
+          Unlock the complete film collection, Darkroom film swapping, Body Shop customization, Bayer DNG RAW capture, custom 3D LUTs, and unlimited batch export.
+        </p>
       </div>
       <div class="pro-card">
         <ul class="feature-list">
-          <li>40+ built-in film-inspired profiles</li>
-          <li>Manual ISO, shutter, and focus on supported devices</li>
-          <li>DNG RAW capture on supported sensors</li>
-          <li>Unlimited recipes and QR sharing</li>
-          <li>Monthly, annual, and one-time purchase options</li>
+          <li>All 40+ built-in color and monochrome film stocks</li>
+          <li>Unlimited saved custom recipes and QR sharing</li>
+          <li>Swap film on any past photo in the Darkroom</li>
+          <li>Body Shop: custom camera finishes, shutters, counters, and sounds</li>
+          <li>Unlimited batch export and Studio collage layouts</li>
+          <li>Bayer DNG RAW capture, manual controls, and custom .cube 3D LUTs</li>
+          <li>Annual Pass (with eligible free trial) or Lifetime one-time purchase</li>
         </ul>
         <p>Products, prices, trial eligibility, and renewal terms are shown in the app before purchase.</p>
       </div>
     </div>
   </section>
 
+  <section class="section lab-callout" aria-labelledby="lab-callout-title">
+    <div class="container">
+      <div class="lab-banner">
+        <div class="lab-banner-copy">
+          <span class="eyebrow">Also on macOS</span>
+          <h2 id="lab-callout-title">Grade on Mac. Shoot live on your phone.</h2>
+          <p>
+            NeoFilm Lab brings the same 40+ film stocks, 2D Tone Pad, and local masking to macOS for camera RAW files—with instant QR Recipe Card sync straight into NeoFilm on iPhone and Android.
+          </p>
+          <a href="/lab/" class="text-link">Explore NeoFilm Lab ({siteConfig.stores.macLab.price} one-time)</a>
+        </div>
+        <div class="lab-banner-meta" aria-hidden="true">
+          <span>macOS 14+</span>
+          <span>Apple Silicon &amp; Intel</span>
+          <span>1:1 QR Recipe Sync</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section faq-section" aria-labelledby="faq-title">
     <div class="container faq-grid">
-      <div class="section-heading"><span class="eyebrow">Useful details</span><h2 id="faq-title">Before you download.</h2></div>
+      <div class="section-heading">
+        <span class="eyebrow">Useful details</span>
+        <h2 id="faq-title">Before you download.</h2>
+      </div>
       <FaqAccordion items={faqItems} idPrefix="home-faq" />
     </div>
   </section>
@@ -134,11 +219,16 @@ const faqItems = [
   .pro-grid h2 { margin: 12px 0 18px; }
   .pro-card { padding: 34px; border: 1px solid rgba(255,85,0,.35); border-radius: var(--radius-xl); background: linear-gradient(145deg, rgba(255,85,0,.08), transparent), var(--color-surface-chassis); }
   .pro-card p { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-seam); font-size: .78rem; }
+  .lab-banner { display: grid; grid-template-columns: 1.35fr .65fr; gap: clamp(28px, 5vw, 56px); align-items: center; padding: clamp(28px, 5vw, 44px); border: 1px solid var(--color-seam); border-radius: var(--radius-xl); background: linear-gradient(135deg, rgba(255,85,0,.07), transparent 55%), var(--color-surface-chassis); }
+  .lab-banner-copy h2 { margin: 10px 0 14px; font-size: clamp(1.6rem, 3vw, 2.35rem); }
+  .lab-banner-copy p { max-width: 600px; font-size: .98rem; }
+  .lab-banner-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+  .lab-banner-meta span { padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-elevated); color: var(--color-text-secondary); font-family: var(--font-mono); font-size: .74rem; white-space: nowrap; }
   .faq-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 70px; }
   .final-cta { padding: 100px 0; border-top: 1px solid var(--color-seam); text-align: center; background: radial-gradient(circle, rgba(255,85,0,.1), transparent 65%); }
   .final-cta h2 { margin: 12px 0 15px; }
   .final-cta p { margin-bottom: 28px; }
   @media (hover: hover) and (pointer: fine) { figure:hover img { transform: scale(1.018); } }
-  @media (max-width: 860px) { .hero-grid, .pro-grid, .faq-grid { grid-template-columns: 1fr; } .hero-image img { min-height: 340px; } .sample-grid { grid-template-columns: 1fr 1fr; } .sample-grid figure:last-child { grid-column: 1 / -1; max-height: 520px; } }
+  @media (max-width: 860px) { .hero-grid, .pro-grid, .faq-grid, .lab-banner { grid-template-columns: 1fr; } .lab-banner-meta { justify-content: flex-start; } .hero-image img { min-height: 340px; } .sample-grid { grid-template-columns: 1fr 1fr; } .sample-grid figure:last-child { grid-column: 1 / -1; max-height: 520px; } }
   @media (max-width: 560px) { .sample-grid { grid-template-columns: 1fr; } .sample-grid figure:last-child { grid-column: auto; } figure { min-height: 330px; } }
 </style>

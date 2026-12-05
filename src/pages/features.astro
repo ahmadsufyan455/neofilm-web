@@ -2,12 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoreBadgeButtons from '../components/StoreBadgeButtons.astro';
 
-const breadcrumbs = [{ name: 'Home', url: '/' }, { name: 'Features', url: '/features/' }];
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Features', url: '/features/' },
+];
 ---
 
 <BaseLayout
-  title="NeoFilm Features – Manual Camera, RAW DNG and Film Looks"
-  description="Explore NeoFilm camera features: 40+ film-inspired looks, live preview, manual ISO, shutter and focus, DNG RAW on supported devices, custom recipes and Darkroom editing."
+  title="NeoFilm Features – Bayer RAW Camera, 3D LUTs, Recipes & Darkroom"
+  description="Explore NeoFilm features for Android and iPhone: 40+ film stocks, Bayer DNG RAW GPU capture, Highlight-Weighted metering, Double Exposure, 2D Tone Pad, custom .cube LUTs, Body Shop, and linear RAW Darkroom."
   canonicalPath="/features/"
   breadcrumbs={breadcrumbs}
 >
@@ -15,33 +18,111 @@ const breadcrumbs = [{ name: 'Home', url: '/' }, { name: 'Features', url: '/feat
     <div class="container">
       <span class="eyebrow">Camera and editor</span>
       <h1>Creative control without a crowded workflow.</h1>
-      <p class="lead">NeoFilm brings film-inspired color, supported-device manual controls, custom recipes, and editing into one focused mobile camera app.</p>
-      <div class="page-links"><a href="#camera" class="btn-primary">Explore features</a><a href="/gallery/" class="btn-secondary">See sample photos</a></div>
+      <p class="lead">
+        NeoFilm brings film-inspired color, Bayer DNG RAW capture, custom recipes and 3D LUTs, tactile camera hardware finishes, and a linear-RAW Darkroom into one focused mobile app.
+      </p>
+      <div class="page-links">
+        <a href="#camera" class="btn-primary">Explore features</a>
+        <a href="/gallery/" class="btn-secondary">See sample photos</a>
+      </div>
     </div>
   </header>
 
   <section class="section" id="camera">
     <div class="container feature-grid">
-      <div class="feature-copy"><span class="eyebrow">Capture</span><h2>See the look before you shoot.</h2><p>Preview film-inspired color in the live viewfinder and work with familiar camera aids. NeoFilm keeps the essentials close without turning the screen into a control panel.</p></div>
-      <div class="card"><ul class="feature-list"><li>40+ color and monochrome profiles</li><li>Exposure controls, grids, histogram, and level</li><li>Manual ISO, shutter, focus, and focus peaking where supported</li><li>Lens switching and zoom where available</li><li>JPEG or DNG RAW capture on supported sensors</li></ul></div>
+      <div class="feature-copy">
+        <span class="eyebrow">Capture</span>
+        <h2>See the look before you shoot.</h2>
+        <p>
+          Preview calibrated film color in the live viewfinder with responsive exposure metering, optical lens switching, and manual tools ready whenever you need them.
+        </p>
+      </div>
+      <div class="card">
+        <ul class="feature-list">
+          <li>40+ color and monochrome film stocks, including 3D LUT emulsions</li>
+          <li>Pure Bayer DNG RAW GPU capture on supported sensors with highlight reconstruction and noise-aware chroma denoise</li>
+          <li>Matrix and Highlight-Weighted metering, live histogram, grids, composition guides, and virtual level</li>
+          <li>Manual ISO, shutter speed, focus, and focus peaking where supported</li>
+          <li>Double Exposure mode with Film and Silhouette blends plus live 2× Mixer</li>
+          <li>Optical lens switching, Portrait Bokeh, HDR mode, panoramic aspect ratios (21:9, 65:24), and iOS 18+ Control Center launch</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="recipes">
     <div class="container feature-grid reverse">
-      <div class="feature-copy"><span class="eyebrow">Recipes</span><h2>Build a look you can reuse.</h2><p>Start with a built-in profile, then shape tone, color, texture, and framing. Save your result as a custom recipe or exchange it through a QR code.</p><a href="/film-recipes/" class="text-link">Explore film recipes</a></div>
-      <div class="card"><ul class="feature-list"><li>Eight-channel HSL controls</li><li>Exposure, contrast, highlights, shadows, whites, and blacks</li><li>Temperature, tint, vibrance, and saturation</li><li>Grain, halation, bloom, fade, and vignette</li><li>Light leaks, dust, borders, and crop controls</li></ul></div>
+      <div class="feature-copy">
+        <span class="eyebrow">Recipes &amp; 3D LUTs</span>
+        <h2>Build a look you can reuse.</h2>
+        <p>
+          Start with a built-in film stock or import your own .cube 3D LUT, then shape tone, color, optical diffusion, and framing. Share recipes via QR codes across iPhone, Android, and NeoFilm Lab for macOS.
+        </p>
+        <a href="/film-recipes/" class="text-link">Explore film recipes</a>
+      </div>
+      <div class="card">
+        <ul class="feature-list">
+          <li>Emulsion-aware 2D Tone Pad and 0–150% Film Intensity control</li>
+          <li>Light, Tone &amp; Presence: Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Dehaze, Clarity, and Texture</li>
+          <li>8-channel HSL Color Mixer, Master &amp; RGB Tone Curves, White Balance, Vibrance, Saturation, and Split Toning</li>
+          <li>Analog optics: silver-halide grain, halation, bloom, Black &amp; White Mist diffusion, starlight diffraction, fade, optical density, vignette, light leaks, and dust</li>
+          <li>Custom .cube 3D LUT import (up to 20 MB) with custom canister labels</li>
+          <li>Scannable QR Recipe Cards with 1:1 color parity in NeoFilm Lab (macOS)</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="darkroom">
     <div class="container feature-grid">
-      <div class="feature-copy"><span class="eyebrow">Darkroom</span><h2>Finish photos already on your device.</h2><p>Import a photo, apply a profile or recipe, refine it, and export a single image or a film-inspired layout. Processing happens on your device.</p><a href="/darkroom/" class="text-link">Learn about the Darkroom</a></div>
-      <div class="card"><ul class="feature-list"><li>Re-edit photos from your library</li><li>Individual and batch workflows</li><li>Film strips and contact-sheet layouts</li><li>High-quality JPEG export</li><li>Optional city labels when location access is enabled</li></ul></div>
+      <div class="feature-copy">
+        <span class="eyebrow">Darkroom &amp; Studio</span>
+        <h2>Finish and re-develop photos on your device.</h2>
+        <p>
+          Swap film stocks on past shots, re-develop captured or imported RAW negatives in linear space, or arrange a roll into print-ready collages—all processed 100% locally.
+        </p>
+        <a href="/darkroom/" class="text-link">Learn about the Darkroom</a>
+      </div>
+      <div class="card">
+        <ul class="feature-list">
+          <li>True Linear RAW Re-Develop pipeline for captured and imported DNG RAW files</li>
+          <li>Non-destructive film swap on any past photo in your library or Studio roll</li>
+          <li>Individual high-quality JPEG export and batch workflows (unlimited batch export in Pro)</li>
+          <li>Studio Collage &amp; Contact Sheet creator with 8 layouts (Split, Hero, Side, Stack, Grid, Editorial, Masonry, 35mm Strip), custom roll labels, and rebate themes</li>
+          <li>Print-inspired borders, crop &amp; straighten, plus date, EXIF metadata, custom signature, and optional city stamps</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="feature-cta"><div class="container-narrow"><h2>Available for Android and iPhone.</h2><p>Requires Android 8.0+ or iOS 17+. RAW and manual features depend on device hardware.</p><StoreBadgeButtons size="large" alignment="center" /></div></section>
+  <section class="section" id="body-shop">
+    <div class="container feature-grid reverse">
+      <div class="feature-copy">
+        <span class="eyebrow">Body Shop &amp; Mechanics</span>
+        <h2>A camera that feels like yours.</h2>
+        <p>
+          Customize the look, feel, and acoustics of your camera chassis in Body Shop—designed with mechanical haptics and clean layouts for both standard phones and foldable screens.
+        </p>
+      </div>
+      <div class="card">
+        <ul class="feature-list">
+          <li>Dark-metallic camera body finishes and customizable shutter button styles</li>
+          <li>Selectable LCD exposure counter styles and optional Shot Reveal animation</li>
+          <li>Authentic mechanical shutter sounds (including 35mm SLR and Rangefinder)</li>
+          <li>Tactile haptic detents on dials, switches, and shutter release</li>
+          <li>Adaptive layouts for compact phones and foldable / dual-posture devices</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-cta">
+    <div class="container-narrow">
+      <h2>Available for Android and iPhone.</h2>
+      <p>Requires Android 8.0+ or iOS 17+. RAW, HDR, Portrait Bokeh, and manual features depend on device hardware.</p>
+      <StoreBadgeButtons size="large" alignment="center" />
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
