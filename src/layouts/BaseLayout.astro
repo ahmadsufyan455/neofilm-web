@@ -5,7 +5,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
-import AppStoreComingSoonModal from '../components/AppStoreComingSoonModal.astro';
 import '../styles/global.css';
 
 export interface Props {
@@ -73,8 +72,5 @@ const {
     <!-- Vercel Web Analytics & Speed Insights -->
     <Analytics />
     <SpeedInsights />
-
-    <AppStoreComingSoonModal />
-
   </body>
 </html>

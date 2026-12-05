@@ -32,24 +32,6 @@ const {
       decoding="async"
     />
   </a>
-  {showIosStatus && siteConfig.stores.ios.status === 'coming-soon' && (
-      <button
-        type="button"
-        class="app-store-link"
-        data-ios-coming-soon
-        aria-haspopup="dialog"
-        aria-controls="ios-coming-soon-dialog"
-        aria-label="Download NeoFilm for iPhone on the App Store"
-      >
-        <img
-          src="/images/badges/download_on_app_store.svg"
-          alt="Download on the App Store"
-          width="135"
-          height="40"
-          decoding="async"
-        />
-      </button>
-    )}
   {showIosStatus && siteConfig.stores.ios.status === 'available' && (
     <a
       href={siteConfig.stores.ios.url}
