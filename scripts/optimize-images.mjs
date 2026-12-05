@@ -31,8 +31,9 @@ async function processAll() {
 
     // Generate responsive 1000px max thumbnail with high quality WebP
     await sharp(srcPath)
+      .rotate()
       .resize(1000, 1000, { fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 85, effort: 4 })
+      .webp({ quality: 82, effort: 5 })
       .toFile(destPath);
 
     const thumbStat = fs.statSync(destPath);

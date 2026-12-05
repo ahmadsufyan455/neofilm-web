@@ -1,45 +1,203 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoreBadgeButtons from '../components/StoreBadgeButtons.astro';
-import { samplePhotos } from '../data/samplePhotos';
+import ImageLightbox from '../components/ImageLightbox.astro';
+import { samplePhotos, filmStockFilters } from '../data/samplePhotos';
 
-const breadcrumbs = [{ name: 'Home', url: '/' }, { name: 'Gallery', url: '/gallery/' }];
-const photos = samplePhotos;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Gallery', url: '/gallery/' },
+];
 ---
 
 <BaseLayout
-  title="NeoFilm Sample Photos – Film-Inspired Mobile Photography"
-  description="View sample photos processed with NeoFilm profiles including Amber Transit 200, Vista Color 200, Superia 400 and Instant Memory 600."
+  title="NeoFilm Sample Photos – Film-Inspired Photography Gallery"
+  description="Browse sample photos processed with NeoFilm film stocks including Vision Cinema 400D, Neon Cine 800T, Kodachrome '64, Golden Gold 200, Vintage Chrome 200, Creamsicle Sun 160, and Superia 400."
   canonicalPath="/gallery/"
   breadcrumbs={breadcrumbs}
 >
-  <header class="page-hero gallery-hero"><div class="container"><span class="eyebrow">NeoFilm gallery</span><h1>Film-inspired color in the real world.</h1><p class="lead">A selection of photos processed with NeoFilm. Profile names are shown for reference; results vary with light, sensor, and recipe settings.</p></div></header>
+  <header class="page-hero gallery-hero">
+    <div class="container">
+      <span class="eyebrow">NeoFilm gallery</span>
+      <h1>Film-inspired color in the real world.</h1>
+      <p class="lead">
+        A selection of photos processed with NeoFilm. Filter by film stock or tap any frame to inspect it full screen.
+      </p>
+    </div>
+  </header>
 
-  <section class="section">
-    <div class="container gallery-grid">
-      {photos.map((photo) => (
-        <figure>
-          <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${photo.title} at full size`}>
-            <img src={photo.thumbSrc ?? photo.src} alt={`${photo.title}, processed with ${photo.filmProfile} in NeoFilm`} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
-          </a>
-          <figcaption><strong>{photo.title}</strong><span>{photo.filmProfile}</span></figcaption>
-        </figure>
-      ))}
+  <section class="section gallery-section">
+    <div class="container">
+      <div class="filter-bar" role="toolbar" aria-label="Filter gallery by film stock">
+        {filmStockFilters.map((filter, index) => (
+          <button
+            type="button"
+            class:list={['filter-pill', { active: index === 0 }]}
+            data-filter={filter.id}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            <span>{filter.label}</span>
+            <span class="pill-count">{filter.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="gallery-grid">
+        {samplePhotos.map((photo, index) => (
+          <figure class="gallery-card" data-stock={photo.filmProfile}>
+            <div class="photo-frame" style={`aspect-ratio: ${photo.width} / ${photo.height}`}>
+              <img
+                src={photo.thumbSrc}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading={index < 6 ? 'eager' : 'lazy'}
+                fetchpriority={index < 3 ? 'high' : undefined}
+                decoding="async"
+                data-lightbox
+                data-lightbox-src={photo.src}
+                data-lightbox-caption={photo.filmProfile}
+              />
+            </div>
+            <figcaption>
+              <span class="stock-dot" aria-hidden="true"></span>
+              <span class="stock-name">{photo.filmProfile}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="gallery-cta"><div class="container-narrow"><span class="eyebrow">Create your own</span><h2>A camera and Darkroom in one app.</h2><p>Get NeoFilm for Android or iPhone.</p><StoreBadgeButtons size="large" alignment="center" /></div></section>
+  <section class="gallery-cta">
+    <div class="container-narrow">
+      <span class="eyebrow">Create your own</span>
+      <h2>A camera and Darkroom in one app.</h2>
+      <p>Get NeoFilm for Android or iPhone.</p>
+      <StoreBadgeButtons size="large" alignment="center" />
+    </div>
+  </section>
+
+  <ImageLightbox />
 </BaseLayout>
 
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-pill'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.gallery-card'));
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.filter || 'all';
+
+      buttons.forEach((btn) => {
+        const isActive = btn === button;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+
+      cards.forEach((card) => {
+        const matches = selected === 'all' || card.dataset.stock === selected;
+        card.hidden = !matches;
+      });
+    });
+  });
+</script>
+
 <style>
-  .gallery-grid { columns: 3; column-gap: 18px; }
-  figure { break-inside: avoid; margin-bottom: 18px; overflow: hidden; border: 1px solid var(--color-seam); border-radius: var(--radius-lg); background: var(--color-surface-chassis); }
-  figure a { display: block; overflow: hidden; }
-  figure img { width: 100%; height: auto; transition: transform 350ms ease; }
-  figure a:hover img { transform: scale(1.015); }
-  figcaption { display: grid; gap: 3px; padding: 14px 16px; }
-  figcaption strong { font-size: .88rem; }
-  figcaption span { color: var(--color-text-muted); font-family: var(--font-mono); font-size: .7rem; }
+  .gallery-section { padding-top: clamp(40px, 6vw, 68px); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-seam);
+    border-radius: 999px;
+    background: var(--color-surface-chassis);
+    color: var(--color-text-secondary);
+    font-size: .82rem;
+    font-weight: 620;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  }
+  .filter-pill:hover {
+    border-color: var(--color-border);
+    background: var(--color-surface-elevated);
+    color: var(--color-text-primary);
+  }
+  .filter-pill.active {
+    border-color: rgba(255, 85, 0, .6);
+    background: var(--color-accent-subtle);
+    color: #fff;
+  }
+  .pill-count {
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    color: var(--color-text-muted);
+  }
+  .filter-pill.active .pill-count {
+    color: var(--color-accent-hover);
+  }
+  .gallery-grid {
+    columns: 3;
+    column-gap: 18px;
+  }
+  .gallery-card {
+    break-inside: avoid;
+    margin-bottom: 18px;
+    overflow: hidden;
+    border: 1px solid var(--color-seam);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-chassis);
+    transition: border-color 220ms ease, transform 220ms ease;
+  }
+  .gallery-card[hidden] {
+    display: none;
+  }
+  .photo-frame {
+    overflow: hidden;
+    background: #101013;
+  }
+  .gallery-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 350ms ease, filter 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .gallery-card:hover {
+      border-color: var(--color-border);
+    }
+    .gallery-card:hover img {
+      transform: scale(1.015);
+    }
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    border-top: 1px solid rgba(255, 255, 255, .04);
+  }
+  .stock-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    flex-shrink: 0;
+  }
+  .stock-name {
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: .76rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
   .gallery-cta { padding: 96px 0; border-top: 1px solid var(--color-seam); text-align: center; }
   .gallery-cta h2 { margin: 12px 0 14px; }
   .gallery-cta p { margin-bottom: 28px; }
