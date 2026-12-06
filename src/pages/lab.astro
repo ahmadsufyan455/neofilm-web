@@ -69,11 +69,12 @@ const filmLookSamples = [
 ---
 
 <BaseLayout
-  title="NeoFilm Lab for macOS – Analog Film Color Grading & RAW Workbench"
-  description="Craft your signature film look on macOS. Develop RAW and high-resolution photos with 40+ film stocks, real-time Metal GPU grading, and instant QR recipe sync to iPhone and Android. $9.99 one-time purchase."
+  title="NeoFilm Lab for Mac – Analog Film & RAW Editor ($9.99)"
+  description="$9.99 one-time purchase, no subscription. Native macOS RAW & film color grader with 40+ stocks, Metal GPU speed, local masking & QR sync to iPhone/Android."
   canonicalPath="/lab/"
   ogImage="/images/og/og-lab.jpg"
   ogImageAlt="NeoFilm Lab for macOS – Analog Film Color Grading and RAW Workbench"
+  includeSmartBanner={false}
   breadcrumbs={breadcrumbs}
   faqItems={faqItems}
   includeMacAppSchema={true}
@@ -83,9 +84,9 @@ const filmLookSamples = [
     <div class="container">
       <div class="hero-header">
         <span class="eyebrow">NeoFilm Lab for macOS</span>
-        <h1>Craft your signature film look <em>on Mac.</em></h1>
+        <h1>Analog film color grading &amp; RAW editor for <em>Mac.</em></h1>
         <p class="lead">
-          A fast, focused film darkroom for Mac. Shape authentic film color and carry your custom looks straight to your phone.
+          A fast, focused film darkroom for macOS. Develop camera RAW files with 40+ film stocks and carry your <a href="/film-recipes/" class="inline-link">custom film recipes</a> straight to iPhone and Android via QR sync.
         </p>
 
         <div class="cta-group">
@@ -96,13 +97,16 @@ const filmLookSamples = [
             rel="noopener noreferrer"
             aria-label="Download NeoFilm Lab on the Mac App Store"
           >
-            <img
-              src="/images/badges/download_on_mac_app_store.png"
-              alt="Download on the Mac App Store"
-              width="204"
-              height="52"
-              decoding="async"
-            />
+            <picture>
+              <source srcset="/images/badges/download_on_mac_app_store.webp" type="image/webp" />
+              <img
+                src="/images/badges/download_on_mac_app_store.png"
+                alt="Download on the Mac App Store"
+                width="204"
+                height="52"
+                decoding="async"
+              />
+            </picture>
           </a>
         </div>
 
@@ -271,6 +275,10 @@ const filmLookSamples = [
           <li><strong>JSON Recipe Import &amp; Export:</strong> Back up your custom film looks or share recipe files with other photographers</li>
           <li><strong>Saved Recipe Shelf:</strong> Build a personal library of signature looks right alongside the built-in film stocks</li>
         </ul>
+        <div class="lab-cross-links">
+          <a href="/film-recipes/" class="text-link">Explore custom film recipes</a>
+          <a href="/download/" class="text-link">Get NeoFilm for iPhone &amp; Android</a>
+        </div>
       </div>
       <div class="feature-visual">
         <img
@@ -331,6 +339,10 @@ const filmLookSamples = [
             </figcaption>
           </figure>
         ))}
+      </div>
+      <div class="lab-cross-links center">
+        <a href="/gallery/" class="text-link">Browse all 47 sample photos in the Gallery</a>
+        <a href="/guides/macos-film-photo-editor-no-subscription/" class="text-link">Read our macOS film editor guide</a>
       </div>
     </div>
   </section>
@@ -431,13 +443,16 @@ const filmLookSamples = [
             rel="noopener noreferrer"
             aria-label="Download NeoFilm Lab on the Mac App Store"
           >
-            <img
-              src="/images/badges/download_on_mac_app_store.png"
-              alt="Download on the Mac App Store"
-              width="204"
-              height="52"
-              decoding="async"
-            />
+            <picture>
+              <source srcset="/images/badges/download_on_mac_app_store.webp" type="image/webp" />
+              <img
+                src="/images/badges/download_on_mac_app_store.png"
+                alt="Download on the Mac App Store"
+                width="204"
+                height="52"
+                decoding="async"
+              />
+            </picture>
           </a>
           <p class="checkout-note">
             One-time purchase on the Mac App Store. Local pricing may vary by region.
@@ -453,6 +468,7 @@ const filmLookSamples = [
       <div class="section-heading">
         <span class="eyebrow">Questions &amp; Details</span>
         <h2 id="lab-faq-title">Everything you need to know.</h2>
+        <p>Need help with mobile sync or purchases? Visit <a href="/support/" class="inline-link">NeoFilm Support</a>.</p>
       </div>
       <FaqAccordion items={faqItems} idPrefix="lab-faq" />
     </div>
@@ -754,6 +770,16 @@ const filmLookSamples = [
     display: grid;
     grid-template-columns: 0.72fr 1.28fr;
     gap: 70px;
+  }
+  .lab-cross-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin-top: 6px;
+  }
+  .lab-cross-links.center {
+    justify-content: center;
+    margin-top: 28px;
   }
 
   @media (max-width: 900px) {

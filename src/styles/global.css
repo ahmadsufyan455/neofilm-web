@@ -35,6 +35,7 @@ button, input, textarea { font: inherit; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
 h1, h2, h3, h4 { color: var(--color-text-primary); line-height: 1.12; letter-spacing: -.025em; }
+h1, h2 { text-wrap: balance; }
 h1 { font-size: clamp(2.7rem, 7vw, 5.4rem); font-weight: 820; }
 h2 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 760; }
 h3 { font-size: 1.25rem; font-weight: 720; }
@@ -50,6 +51,7 @@ p.lead { color: #d5d5dc; font-size: clamp(1.12rem, 2vw, 1.35rem); line-height: 1
 .eyebrow { display: inline-block; color: var(--color-accent-hover); font-family: var(--font-mono); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .text-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; color: #fff; font-weight: 700; }
 .text-link::after { content: "→"; color: var(--color-accent); }
+.inline-link { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
 
 .card { padding: 28px; border: 1px solid var(--color-seam); border-radius: var(--radius-lg); background: var(--color-surface-chassis); transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease; }
 .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }

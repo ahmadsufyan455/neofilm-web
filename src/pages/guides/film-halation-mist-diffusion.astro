@@ -1,0 +1,95 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqItems = [
+  {
+    question: 'What is the difference between film halation and Black Mist diffusion?',
+    answer:
+      'Halation creates a tight red-orange glow specifically around high-contrast bright edges (like neon signs or streetlights against dark backgrounds) caused by light bouncing off the film base. Black Mist diffusion softens highlights smoothly across the frame with a subtle atmospheric veil while keeping shadow blacks deep.',
+  },
+  {
+    question: 'Does NeoFilm run halation and Mist diffusion in real time?',
+    answer:
+      'Yes. Both NeoFilm on Android/iPhone and NeoFilm Lab on macOS render grain, halation, highlight bloom, Black & White Mist diffusion, and starlight diffraction on the GPU in real time.',
+  },
+  {
+    question: 'Which NeoFilm stock works best for night neon photography?',
+    answer:
+      'Neon Cine 800T is calibrated specifically for tungsten night lighting and pairs naturally with red-emulsion halation and subtle Black Mist glow.',
+  },
+];
+
+const relatedGuides = [
+  {
+    eyebrow: 'Mobile RAW Capture',
+    title: 'How to Shoot 35mm Film Looks in Bayer DNG RAW on Android & iPhone',
+    href: '/guides/dng-raw-film-camera-phone/',
+  },
+  {
+    eyebrow: 'macOS Film Grading',
+    title: 'Best One-Time-Purchase Analog Film Photo Editor for macOS (No Subscription)',
+    href: '/guides/macos-film-photo-editor-no-subscription/',
+  },
+];
+---
+
+<GuideLayout
+  title="Film Halation & Black Mist Glow on Mobile and Mac"
+  headline="How to Get Authentic Film Halation & Black Mist Glow on Mobile and Mac"
+  description="Learn the difference between red-emulsion halation, highlight bloom, and Black & White Mist diffusion—and how to balance analog optical effects in NeoFilm."
+  canonicalPath="/guides/film-halation-mist-diffusion/"
+  eyebrow="Analog Optics"
+  readingTime="5 min read"
+  publishedDate="2026-12-06"
+  ogImage="/images/lab/lab-analog-effects.webp"
+  ogImageAlt="NeoFilm Analog Effects controls for Film Grain, Halation Glow, Black and White Mist, and Starlight"
+  faqItems={faqItems}
+  relatedGuides={relatedGuides}
+>
+  <h2>Why color presets alone rarely look like real 35mm film</h2>
+  <p>
+    Color palettes are only half of the analog film equation. Real 35mm photography owes much of its tactile depth to <strong>optical behavior</strong>: light scattering inside multi-layer silver-halide emulsion, subtle softening around bright specular highlights, and organic film grain structure.
+  </p>
+  <p>
+    Without controlled optics, digital phone photos—especially at night—look overly clinical and sharp even with a great color grade. Knowing when to use <strong>Halation</strong>, <strong>Black &amp; White Mist</strong>, and <strong>Bloom</strong> is the fastest way to bridge that gap.
+  </p>
+
+  <figure>
+    <img
+      src="/images/lab/lab-analog-effects.webp"
+      alt="NeoFilm Analog Effects panel adjusting Film Grain, Halation Glow, Black and White Mist diffusion, and Starlight"
+      width="1600"
+      height="803"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>NeoFilm’s GPU optical pipeline models silver-halide grain, red-emulsion halation, Mist diffusion, starlight, and light leaks independently.</figcaption>
+  </figure>
+
+  <h2>1. Red-emulsion Halation (best for night scenes &amp; backlit edges)</h2>
+  <p>
+    On motion-picture stocks without an anti-halation backing layer (famous on tungsten 800T cinema film), intense light passes through the emulsion, reflects off the film base, and re-exposes the red-sensitive layer from behind—creating a tight crimson-orange halo around bright light sources.
+  </p>
+  <ul>
+    <li><strong>Where it shines:</strong> Night neon signs, car taillights, café windows, and bright sunlit edges against dark architecture.</li>
+    <li><strong>Recommended pairing:</strong> Start with <strong>Neon Cine 800T</strong> (see night examples in our <a href="/gallery/">Sample Gallery</a>) or <strong>Vision Cinema 400D</strong>, and keep halation subtle so highlights glow rather than bleed across faces.</li>
+  </ul>
+
+  <h2>2. Black Mist vs. White Mist diffusion</h2>
+  <p>
+    Physical lens diffusion filters soften harsh digital edges and wrap highlights in an atmospheric glow:
+  </p>
+  <ul>
+    <li><strong>Black Mist:</strong> Blooms bright speculars and smooths skin texture while preserving deep, contrasty shadows—ideal for night street photography, concerts, and moody portraits.</li>
+    <li><strong>White Mist:</strong> Lifts shadow contrast gently alongside highlight bloom for a dreamy, nostalgic golden-hour pastel feel (pairs beautifully with <strong>Portra Warm 400</strong> or <strong>Creamsicle Sun 160</strong>).</li>
+  </ul>
+
+  <h2>3. Grain &amp; Starlight: finishing without muddying detail</h2>
+  <p>
+    Digital sharpening plus heavy noise looks artificial; organic <strong>silver-halide grain</strong> should feel finer in bright highlights and denser in midtones. In NeoFilm’s <a href="/film-recipes/">recipe editor</a>, combine gentle Mist diffusion with medium-fine grain—and reserve <strong>Starlight diffraction</strong> for point light sources at night (streetlamps, city reflections across water).
+  </p>
+
+  <div class="tip-box">
+    <strong>Save your night recipe once:</strong> Dial in a reusable night-street look (for example, <strong>Neon Cine 800T</strong> + subtle red halation + light Black Mist + fine grain) and save it to your Film Shelf. You can shoot live with that exact recipe on iPhone or Android, or sync it 1:1 with <a href="/lab/">NeoFilm Lab on macOS</a> via a QR Recipe Card.
+  </div>
+</GuideLayout>

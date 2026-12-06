@@ -10,6 +10,21 @@ const breadcrumbs = [
 
 const faqItems = [
   {
+    question: 'Is NeoFilm free or do I have to pay?',
+    answer:
+      'NeoFilm is free to download and use on Android (Google Play) and iPhone (App Store) with core camera features, starter film looks, basic recipes, Darkroom editing, and JPEG export. Optional NeoFilm Pro (Annual Pass with eligible free trial, or Lifetime one-time purchase) unlocks all 40+ film stocks, Bayer DNG RAW capture, custom .cube 3D LUTs, Body Shop customization, Darkroom film swapping, and unlimited batch export.',
+  },
+  {
+    question: 'Where can I download the official NeoFilm Android app (APK)?',
+    answer:
+      'The only official Android release is available on Google Play (package ID: com.zerodev.neofilm). We do not publish standalone or modded APK files on third-party websites. Installing unofficial mod APKs risks device security and breaks hardware Camera2/RAW support and future updates.',
+  },
+  {
+    question: 'Is NeoFilm safe and private to use?',
+    answer:
+      'Yes. NeoFilm runs photo capture, RAW development, and Darkroom editing 100% on your device with no mandatory login. Your photos are never uploaded to NeoFilm-operated servers, and official apps are verified and distributed exclusively through Google Play and the Apple App Store.',
+  },
+  {
     question: 'Why is RAW capture unavailable?',
     answer:
       'Bayer DNG RAW capture requires NeoFilm Pro and is turned off by default—switch Image Format from JPEG to RAW in Settings (Mechanics) → Capture Engine. Availability also depends on your iPhone or Android sensor and active lens; front cameras and some telephoto or auxiliary lenses support JPEG capture only.',
@@ -48,21 +63,22 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="NeoFilm Support – Help, RAW Setup, Permissions & Restore"
-  description="Get help with NeoFilm on Android and iPhone: permissions, Bayer DNG RAW capture, custom .cube LUTs, recipe storage, subscriptions, and restoring purchases."
+  title="NeoFilm Support – Free vs Pro, RAW Setup & Official FAQ"
+  description="Answers on NeoFilm Free vs Pro pricing, official Android & iPhone downloads, Bayer DNG RAW setup, .cube LUT import, privacy, and restoring purchases."
   canonicalPath="/support/"
   breadcrumbs={breadcrumbs}
   faqItems={faqItems}
 >
   <header class="page-hero">
     <div class="container">
-      <span class="eyebrow">Support</span>
-      <h1>Quick answers, without the manual.</h1>
+      <span class="eyebrow">NeoFilm Help Center</span>
+      <h1>NeoFilm support, Free vs. Pro &amp; setup FAQ.</h1>
       <p class="lead">
-        Start with the common fixes below. If you still need help, email us with your device model, operating-system version, and a short description of the issue.
+        Find quick answers on official downloads, Free vs. Pro pricing, permissions, Bayer DNG RAW setup, and custom <code>.cube</code> LUTs. Still stuck? Email us with your device model and OS version.
       </p>
       <div class="page-links">
         <a class="btn-primary" href={`mailto:${siteConfig.supportEmail}`}>Email support</a>
+        <a class="btn-secondary" href="/download/">Official download links</a>
       </div>
     </div>
   </header>
@@ -70,12 +86,32 @@ const faqItems = [
   <section class="section">
     <div class="container support-grid">
       <aside>
+        <a href="#official-download">Official Download</a>
         <a href="#permissions">Permissions</a>
         <a href="#camera-raw">RAW &amp; LUTs</a>
-        <a href="#purchases">Purchases</a>
+        <a href="#purchases">Free vs. Pro</a>
         <a href="#faq">Common questions</a>
       </aside>
       <div class="support-content">
+        <section id="official-download">
+          <span class="eyebrow">Official Stores &amp; Safety</span>
+          <h2>Download safely from official app stores.</h2>
+          <div class="help-cards">
+            <article>
+              <h3>Official Android, iPhone &amp; macOS distribution</h3>
+              <p>
+                NeoFilm is distributed exclusively on <a href={siteConfig.stores.android.url} class="inline-link" target="_blank" rel="noopener noreferrer">Google Play</a> (<code>{siteConfig.stores.android.packageId}</code>), the <a href={siteConfig.stores.ios.url} class="inline-link" target="_blank" rel="noopener noreferrer">Apple App Store</a>, and the Mac App Store for <a href="/lab/" class="inline-link">NeoFilm Lab</a>. We never distribute standalone or modded APK files—see our <a href="/download/" class="inline-link">Official Download page</a> for full requirements.
+              </p>
+            </article>
+            <article>
+              <h3>100% on-device privacy</h3>
+              <p>
+                Photo capture, DNG RAW development, and <a href="/darkroom/" class="inline-link">Darkroom editing</a> run locally on your device with no mandatory account and zero photo uploads. Review full details in our <a href="/privacy/" class="inline-link">Privacy Policy</a>.
+              </p>
+            </article>
+          </div>
+        </section>
+
         <section id="permissions">
           <span class="eyebrow">Permissions</span>
           <h2>Camera, photos, and optional location.</h2>
@@ -101,30 +137,30 @@ const faqItems = [
           <div class="help-cards">
             <article>
               <h3>Enabling Bayer DNG RAW</h3>
-              <p>RAW capture is a NeoFilm Pro feature and starts in JPEG mode by default. Open <strong>Settings (Mechanics) → Capture Engine → Image Format</strong> and switch to <strong>RAW</strong>. Front cameras and some telephoto lenses remain JPEG-only depending on hardware support.</p>
+              <p>RAW capture is a NeoFilm Pro feature and starts in JPEG mode by default. Open <strong>Settings (Mechanics) → Capture Engine → Image Format</strong> and switch to <strong>RAW</strong>. Front cameras and some telephoto lenses remain JPEG-only depending on hardware support. <a href="/guides/dng-raw-film-camera-phone/" class="inline-link">Read the full RAW setup guide</a>.</p>
             </article>
             <article>
               <h3>Advanced Controls &amp; Manual Focus</h3>
-              <p>Advanced Controls (manual exposure, HDR, focus peaking, and live histogram) are on by default and can be toggled in Settings. RAW capture and Manual Focus are controlled independently so they stay out of your way until needed.</p>
+              <p>Advanced Controls (manual exposure, HDR, focus peaking, and live histogram) are on by default and can be toggled in Settings. Explore every manual tool on the <a href="/features/" class="inline-link">Features page</a>.</p>
             </article>
             <article>
               <h3>Importing custom .cube 3D LUTs</h3>
-              <p>NeoFilm Pro supports standard 3D <code>.cube</code> LUT files up to 20 MB. Custom LUT recipes are stored locally on your device and cannot be encoded into QR Recipe Cards.</p>
+              <p>NeoFilm Pro supports standard 3D <code>.cube</code> LUT files up to 20 MB. Custom LUT recipes are stored locally on your device and cannot be encoded into QR Recipe Cards. <a href="/guides/custom-cube-3d-lut-camera-app/" class="inline-link">See our .cube LUT guide</a> or browse <a href="/film-recipes/" class="inline-link">Custom Film Recipes</a>.</p>
             </article>
           </div>
         </section>
 
         <section id="purchases">
-          <span class="eyebrow">NeoFilm Pro</span>
+          <span class="eyebrow">Free vs. NeoFilm Pro</span>
           <h2>Manage purchases through your store account.</h2>
           <p>
-            NeoFilm Pro is offered as an Annual Pass (with an eligible free trial) or a Lifetime one-time purchase. Prices, trial eligibility, and renewal terms appear in the app before purchase. Billing and cancellation are managed through Google Play or the Apple App Store, with RevenueCat validating Pro access.
+            NeoFilm is free to download with core camera, starter looks, and Darkroom editing. Optional NeoFilm Pro is offered as an Annual Pass (with an eligible free trial) or a Lifetime one-time purchase. Prices, trial eligibility, and renewal terms appear in the app before purchase. Billing and cancellation are managed through Google Play or the Apple App Store, with RevenueCat validating Pro access.
           </p>
           <ul class="feature-list">
             <li>Tap <strong>RESTORE</strong> at the bottom of Settings (Mechanics) or the Pro paywall after reinstalling or switching devices on the same platform.</li>
             <li>Confirm you are signed in to the original Google Play account or Apple Account used for the purchase.</li>
             <li>Manage or cancel an Annual Pass anytime in your Google Play or App Store subscription settings—your exported photos remain yours forever.</li>
-            <li>Android, iPhone, and NeoFilm Lab for macOS are purchased separately through their respective stores, while custom recipes sync freely via QR codes.</li>
+            <li>Android, iPhone, and <a href="/lab/" class="inline-link">NeoFilm Lab for macOS</a> are purchased separately through their respective stores, while custom recipes sync freely via QR codes.</li>
             <li>Contact support if access is not restored after the store confirms the purchase.</li>
           </ul>
         </section>
@@ -150,7 +186,7 @@ const faqItems = [
   .help-cards h3 { margin-bottom: 6px; }
   .help-cards p { font-size: .94rem; }
   .help-cards strong { color: var(--color-text-primary); }
-  .help-cards code { font-family: var(--font-mono); font-size: .86em; color: var(--color-text-primary); }
+  .help-cards code, .page-hero code { font-family: var(--font-mono); font-size: .86em; color: var(--color-text-primary); }
   #purchases > p { margin-bottom: 24px; }
   #purchases strong { color: var(--color-text-primary); }
   @media (max-width: 700px) { .support-grid { grid-template-columns: 1fr; } aside { position: static; grid-template-columns: repeat(2, 1fr); gap: 8px; } aside a { text-align: center; border: 1px solid var(--color-seam); border-radius: 7px; font-size: .8rem; } }

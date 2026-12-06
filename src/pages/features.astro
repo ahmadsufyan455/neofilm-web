@@ -9,21 +9,22 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="NeoFilm Features – Bayer RAW Camera, 3D LUTs, Recipes & Darkroom"
-  description="Explore NeoFilm features for Android and iPhone: 40+ film stocks, Bayer DNG RAW GPU capture, Highlight-Weighted metering, Double Exposure, 2D Tone Pad, custom .cube LUTs, Body Shop, and linear RAW Darkroom."
+  title="NeoFilm Camera Features: 40+ Films, DNG RAW & 3D LUTs"
+  description="Shoot live 35mm film looks on Android & iPhone. Bayer DNG RAW capture, manual ISO & focus, Double Exposure, 2D Tone Pad, custom .cube LUTs & Body Shop."
   canonicalPath="/features/"
   breadcrumbs={breadcrumbs}
 >
   <header class="page-hero">
     <div class="container">
-      <span class="eyebrow">Camera and editor</span>
-      <h1>Creative control without a crowded workflow.</h1>
+      <span class="eyebrow">Vintage film camera &amp; editor features</span>
+      <h1>Manual film camera, Bayer RAW &amp; 3D LUT features.</h1>
       <p class="lead">
-        NeoFilm brings film-inspired color, Bayer DNG RAW capture, custom recipes and 3D LUTs, tactile camera hardware finishes, and a linear-RAW Darkroom into one focused mobile app.
+        NeoFilm brings 40+ live film-inspired looks, pure Bayer DNG RAW capture, custom recipes and <code>.cube</code> 3D LUTs, tactile camera hardware finishes, and a linear-RAW Darkroom into one focused Android and iPhone app.
       </p>
       <div class="page-links">
         <a href="#camera" class="btn-primary">Explore features</a>
         <a href="/gallery/" class="btn-secondary">See sample photos</a>
+        <a href="/download/" class="btn-secondary">Official download</a>
       </div>
     </div>
   </header>
@@ -31,11 +32,15 @@ const breadcrumbs = [
   <section class="section" id="camera">
     <div class="container feature-grid">
       <div class="feature-copy">
-        <span class="eyebrow">Capture</span>
-        <h2>See the look before you shoot.</h2>
+        <span class="eyebrow">Live Film Capture</span>
+        <h2>Preview 35mm film color &amp; shoot Bayer DNG RAW.</h2>
         <p>
-          Preview calibrated film color in the live viewfinder with responsive exposure metering, optical lens switching, and manual tools ready whenever you need them.
+          Preview calibrated film color in the live viewfinder with responsive exposure metering, optical lens switching, and manual camera controls ready whenever you need them.
         </p>
+        <div class="inline-links">
+          <a href="/gallery/" class="text-link">Browse real sample photos</a>
+          <a href="/guides/dng-raw-film-camera-phone/" class="text-link">Read the mobile DNG RAW guide</a>
+        </div>
       </div>
       <div class="card">
         <ul class="feature-list">
@@ -50,15 +55,48 @@ const breadcrumbs = [
     </div>
   </section>
 
+  <section class="section visual-strip" aria-label="Sample color grading preview">
+    <div class="container strip-grid">
+      <figure class="strip-card">
+        <picture>
+          <source srcset="/images/samples/sample-portra-640.webp 640w, /images/samples/sample-portra-1024.webp 1024w" sizes="(max-width: 760px) 100vw, 50vw" type="image/webp" />
+          <img
+            src="/images/samples/sample-portra.jpg"
+            alt="Suspension bridge photograph processed with NeoFilm Portra Warm 400 film look"
+            width="1384"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <figcaption>Live viewfinder &amp; Portra Warm 400 color science</figcaption>
+      </figure>
+      <figure class="strip-card">
+        <img
+          src="/images/lab/lab-tone-pad.webp"
+          alt="NeoFilm 2D Tone Pad and custom recipe controls for sculpting tone depth and palette warmth"
+          width="1600"
+          height="803"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Emulsion-aware 2D Tone Pad synced between phone and NeoFilm Lab (macOS)</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section" id="recipes">
     <div class="container feature-grid reverse">
       <div class="feature-copy">
         <span class="eyebrow">Recipes &amp; 3D LUTs</span>
-        <h2>Build a look you can reuse.</h2>
+        <h2>Build reusable film recipes &amp; import .cube LUTs.</h2>
         <p>
-          Start with a built-in film stock or import your own .cube 3D LUT, then shape tone, color, optical diffusion, and framing. Share recipes via QR codes across iPhone, Android, and NeoFilm Lab for macOS.
+          Start with a built-in film stock or import your own <code>.cube</code> 3D LUT, then shape tone, color, optical diffusion, and framing. Share recipes via scannable QR cards across iPhone, Android, and <a href="/lab/" class="inline-link">NeoFilm Lab for macOS</a>.
         </p>
-        <a href="/film-recipes/" class="text-link">Explore film recipes</a>
+        <div class="inline-links">
+          <a href="/film-recipes/" class="text-link">Explore film recipes</a>
+          <a href="/guides/custom-cube-3d-lut-camera-app/" class="text-link">How to import .cube 3D LUTs</a>
+        </div>
       </div>
       <div class="card">
         <ul class="feature-list">
@@ -66,7 +104,7 @@ const breadcrumbs = [
           <li>Light, Tone &amp; Presence: Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Dehaze, Clarity, and Texture</li>
           <li>8-channel HSL Color Mixer, Master &amp; RGB Tone Curves, White Balance, Vibrance, Saturation, and Split Toning</li>
           <li>Analog optics: silver-halide grain, halation, bloom, Black &amp; White Mist diffusion, starlight diffraction, fade, optical density, vignette, light leaks, and dust</li>
-          <li>Custom .cube 3D LUT import (up to 20 MB) with custom canister labels</li>
+          <li>Custom <code>.cube</code> 3D LUT import (up to 20 MB) with custom canister labels</li>
           <li>Scannable QR Recipe Cards with 1:1 color parity in NeoFilm Lab (macOS)</li>
         </ul>
       </div>
@@ -77,11 +115,14 @@ const breadcrumbs = [
     <div class="container feature-grid">
       <div class="feature-copy">
         <span class="eyebrow">Darkroom &amp; Studio</span>
-        <h2>Finish and re-develop photos on your device.</h2>
+        <h2>Re-develop DNG RAW &amp; edit gallery photos offline.</h2>
         <p>
-          Swap film stocks on past shots, re-develop captured or imported RAW negatives in linear space, or arrange a roll into print-ready collages—all processed 100% locally.
+          Swap film stocks on past shots, re-develop captured or imported RAW negatives in linear space, or arrange a roll into print-ready 35mm strips and collages—all processed 100% on your device with zero cloud uploads.
         </p>
-        <a href="/darkroom/" class="text-link">Learn about the Darkroom</a>
+        <div class="inline-links">
+          <a href="/darkroom/" class="text-link">Learn about the Darkroom</a>
+          <a href="/guides/film-halation-mist-diffusion/" class="text-link">Halation &amp; Mist diffusion guide</a>
+        </div>
       </div>
       <div class="card">
         <ul class="feature-list">
@@ -99,10 +140,11 @@ const breadcrumbs = [
     <div class="container feature-grid reverse">
       <div class="feature-copy">
         <span class="eyebrow">Body Shop &amp; Mechanics</span>
-        <h2>A camera that feels like yours.</h2>
+        <h2>Tactile camera finishes, haptics &amp; shutter sounds.</h2>
         <p>
           Customize the look, feel, and acoustics of your camera chassis in Body Shop—designed with mechanical haptics and clean layouts for both standard phones and foldable screens.
         </p>
+        <a href="/support/" class="text-link">Check device requirements &amp; FAQ</a>
       </div>
       <div class="card">
         <ul class="feature-list">
@@ -118,8 +160,8 @@ const breadcrumbs = [
 
   <section class="feature-cta">
     <div class="container-narrow">
-      <h2>Available for Android and iPhone.</h2>
-      <p>Requires Android 8.0+ or iOS 17+. RAW, HDR, Portrait Bokeh, and manual features depend on device hardware.</p>
+      <h2>Free to download on Android and iPhone.</h2>
+      <p>Requires Android 8.0+ or iOS 17+. RAW, HDR, Portrait Bokeh, and manual features depend on device hardware. <a href="/download/" class="inline-link">Compare Free vs. Pro &amp; Mac Lab</a>.</p>
       <StoreBadgeButtons size="large" alignment="center" />
     </div>
   </section>
@@ -130,8 +172,15 @@ const breadcrumbs = [
   .feature-grid.reverse .feature-copy { order: 2; }
   .feature-copy h2 { margin: 12px 0 18px; }
   .feature-copy p { max-width: 580px; }
+  .feature-copy code, .card code, .page-hero code { font-family: var(--font-mono); font-size: .88em; color: var(--color-text-primary); }
+  .inline-links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+  .visual-strip { padding-block: clamp(44px, 6vw, 72px); background: var(--color-surface-chassis); }
+  .strip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+  .strip-card { margin: 0; overflow: hidden; border: 1px solid var(--color-seam); border-radius: var(--radius-lg); background: var(--color-bg); display: flex; flex-direction: column; }
+  .strip-card picture, .strip-card img { width: 100%; height: 280px; object-fit: cover; display: block; }
+  .strip-card figcaption { padding: 12px 16px; border-top: 1px solid var(--color-seam); color: var(--color-text-secondary); font-family: var(--font-mono); font-size: .74rem; }
   .card { padding: clamp(28px, 5vw, 46px); }
   .feature-cta { padding: 96px 0; border-top: 1px solid var(--color-seam); text-align: center; }
   .feature-cta p { margin: 14px 0 28px; }
-  @media (max-width: 760px) { .feature-grid { grid-template-columns: 1fr; } .feature-grid.reverse .feature-copy { order: initial; } }
+  @media (max-width: 760px) { .feature-grid, .strip-grid { grid-template-columns: 1fr; } .feature-grid.reverse .feature-copy { order: initial; } .strip-card picture, .strip-card img { height: 220px; } }
 </style>

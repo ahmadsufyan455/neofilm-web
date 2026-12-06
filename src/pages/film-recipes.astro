@@ -6,29 +6,114 @@ const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Film Recipes', url: '/film-recipes/' },
 ];
-const examples = [
-  'Portra Warm 400',
-  "Kodachrome '64",
-  'Vision Cinema 400D',
-  'FX Daily 400',
-  'Superia 400',
-  'Instant Memory 600',
+
+const featuredStocks = [
+  {
+    name: 'Portra Warm 400',
+    category: 'Warm Portrait',
+    notes: 'Warm skin tones, soft highlight roll-off, and gentle pastel midtones for portraits and golden hour.',
+    thumb: '/images/photos/thumbs/NeoFilm_Darkroom_1788447378565-600w.webp',
+  },
+  {
+    name: "Kodachrome '64",
+    category: 'Archival Slide',
+    notes: 'Deep slide shadows, warm blush midtones, crisp micro-contrast, and saturated archival reds.',
+    thumb: '/images/photos/thumbs/sample-k64-img-2687-600w.webp',
+  },
+  {
+    name: 'Vision Cinema 400D',
+    category: 'Daylight Cinema',
+    notes: 'Champagne-gold highlight glow, balanced daylight skin tones, and cool slate cinema shadows.',
+    thumb: '/images/photos/thumbs/sample-400d-img-1721-600w.webp',
+  },
+  {
+    name: 'Neon Cine 800T',
+    category: 'Tungsten Night',
+    notes: 'Tungsten balance, red-emulsion halation around night signs, electric cyan-greens, and rich darks.',
+    thumb: '/images/photos/thumbs/sample-c800t-img-1592-600w.webp',
+  },
+  {
+    name: 'Golden Gold 200',
+    category: 'Classic Daylight',
+    notes: 'Sun-drenched golden highlights, rich nostalgic yellows, and punchy everyday daylight contrast.',
+    thumb: '/images/photos/thumbs/sample-kgold-img-0464-600w.webp',
+  },
+  {
+    name: 'Superia 400',
+    category: 'Everyday Negative',
+    notes: 'Signature emerald-green shadow tint, lively street contrast, and classic 35mm travel grain.',
+    thumb: '/images/photos/thumbs/NeoFilm_Darkroom_1788072227833-600w.webp',
+  },
+  {
+    name: 'FX Daily 400',
+    category: 'Street & Travel',
+    notes: 'Clean natural whites with vibrant urban warmth built for fast everyday street photography.',
+    thumb: '/images/photos/thumbs/NeoFilm_Darkroom_1789347946075-600w.webp',
+  },
+  {
+    name: 'Vintage Chrome 200',
+    category: 'Slide Emulsion',
+    notes: 'Rich slide density, nostalgic amber-blue separation, and balanced midtone clarity.',
+    thumb: '/images/photos/thumbs/sample-vchrome-img-0732-600w.webp',
+  },
+  {
+    name: 'Creamsicle Sun 160',
+    category: 'Soft Pastel',
+    notes: 'Creamy sunlit highlights, airy pastel warmth, and relaxed summer shadow fade.',
+    thumb: '/images/photos/thumbs/sample-csun-img-1902-600w.webp',
+  },
+  {
+    name: 'Instant Memory 600',
+    category: 'Instant Film',
+    notes: 'Dreamy lifted shadows, soft retro color shifts, and vintage instant-print nostalgia.',
+    thumb: '/images/photos/thumbs/NeoFilm_Darkroom_1788179886361-600w.webp',
+  },
+  {
+    name: 'Amber Transit 200',
+    category: 'Warm Negative',
+    notes: 'Golden-amber dusk warmth and atmospheric contrast for late-afternoon commutes and street scenes.',
+    thumb: '/images/photos/thumbs/NeoFilm_Darkroom_1787890794498-600w.webp',
+  },
+  {
+    name: 'Vista Color 200',
+    category: 'Vibrant Daylight',
+    notes: 'Crisp blue skies, saturated reds, and cheerful point-and-shoot daylight punch.',
+    thumb: '/images/photos/thumbs/NeoFilm_Darkroom_1788021346497-600w.webp',
+  },
+  {
+    name: 'Kodachrome 25',
+    category: 'Fine-Grain Slide',
+    notes: 'Ultra-fine grain structure, deep archival color density, and classic mid-century slide contrast.',
+    thumb: '/images/photos/thumbs/NeoFilm_Darkroom_1789977655709-600w.webp',
+  },
+];
+
+const stockFamilies = [
+  'Warm & Golden Negative',
+  'Daylight & Tungsten Cinema',
+  'Archival Slide & Cool Tones',
+  'Classic Monochrome (B&W)',
+  'Instant & Experimental',
 ];
 ---
 
 <BaseLayout
-  title="Custom Film Recipes, 2D Tone Pad & .cube 3D LUTs – NeoFilm"
-  description="Create custom film recipes in NeoFilm with the 2D Tone Pad, 8-channel HSL, curves, Mist diffusion, halation, starlight, and custom .cube 3D LUTs. Sync recipes via QR across iPhone, Android, and macOS."
+  title="NeoFilm Custom Film Recipes, 2D Tone Pad & .cube LUTs"
+  description="Build custom film recipes with 40+ film stocks, 8-channel HSL, grain, halation, Mist & .cube LUTs. Sync via QR across iPhone, Android & NeoFilm Lab (Mac)."
   canonicalPath="/film-recipes/"
   breadcrumbs={breadcrumbs}
 >
   <header class="page-hero">
     <div class="container">
-      <span class="eyebrow">Custom film recipes</span>
-      <h1>Start with a profile. Make the look yours.</h1>
+      <span class="eyebrow">Custom film recipes &amp; 3D LUTs</span>
+      <h1>Custom film recipes &amp; 3D LUTs for phone and Mac.</h1>
       <p class="lead">
-        NeoFilm includes 40+ calibrated film looks, custom .cube 3D LUT import, and a deep recipe editor for keeping one signature visual style across live capture, Darkroom, and NeoFilm Lab for macOS.
+        Start with 40+ calibrated color and monochrome film stocks—or import your own <code>.cube</code> 3D LUT—then save one signature recipe across live capture, the <a href="/darkroom/" class="inline-link">Mobile Darkroom</a>, and <a href="/lab/" class="inline-link">NeoFilm Lab for macOS</a>.
       </p>
+      <div class="page-links">
+        <a href="#stocks" class="btn-primary">Browse film stocks</a>
+        <a href="/gallery/" class="btn-secondary">View full sample gallery</a>
+      </div>
     </div>
   </header>
 
@@ -36,27 +121,31 @@ const examples = [
     <div class="container recipe-grid">
       <div>
         <span class="eyebrow">Recipe controls</span>
-        <h2>Color, tone, optics, and frame.</h2>
+        <h2>Color, tone, optical glow, and framing in one preset.</h2>
         <p>
-          Adjust only what matters for your look. Recipes store your film stock, grading, optical effects, and framing together so you can shoot or re-edit consistently without rebuilding every slider.
+          Adjust only what matters for your look. Every NeoFilm recipe stores your base film stock, tonal curve, HSL shifts, analog optics, and framing together so you can shoot live or re-develop <a href="/guides/dng-raw-film-camera-phone/" class="inline-link">DNG RAW files</a> consistently without rebuilding sliders.
         </p>
+        <div class="inline-links">
+          <a href="/guides/custom-cube-3d-lut-camera-app/" class="text-link">Import .cube 3D LUTs guide</a>
+          <a href="/guides/film-halation-mist-diffusion/" class="text-link">Halation &amp; Mist guide</a>
+        </div>
       </div>
       <div class="control-groups">
         <article>
-          <h3>Color</h3>
-          <p>2D Tone Pad, 8-channel HSL, White Balance (Temp &amp; Tint), Vibrance, Saturation, and Split Toning.</p>
+          <h3>Color &amp; 2D Tone Pad</h3>
+          <p>Emulsion-aware 2D Tone Pad, 8-channel HSL Color Mixer, White Balance (Temp &amp; Tint), Vibrance, Saturation, and Split Toning.</p>
         </article>
         <article>
           <h3>Tone &amp; Presence</h3>
           <p>Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Dehaze, Clarity, Texture, Master &amp; RGB Tone Curves, Fade, and Optical Density.</p>
         </article>
         <article>
-          <h3>Optical &amp; Texture</h3>
-          <p>Silver-halide Grain, Halation, Bloom, Black &amp; White Mist diffusion, Starlight diffraction, Vignette, Light Leaks, and Dust.</p>
+          <h3>Analog Optics &amp; Texture</h3>
+          <p>Silver-halide Grain, red-emulsion Halation, Bloom, Black &amp; White Mist diffusion, Starlight diffraction, Vignette, Light Leaks, and Dust.</p>
         </article>
         <article>
-          <h3>LUTs &amp; Frame</h3>
-          <p>Custom .cube 3D LUT import (up to 20 MB), 0–150% Film Intensity, print borders, aspect ratios, crop/straighten, and custom stamps.</p>
+          <h3>.cube 3D LUTs &amp; Frame</h3>
+          <p>Custom <code>.cube</code> 3D LUT import (up to 20 MB), 0–150% Film Intensity, print borders, aspect ratios, crop/straighten, and EXIF/date stamps.</p>
         </article>
       </div>
     </div>
@@ -66,56 +155,91 @@ const examples = [
     <div class="container share-grid">
       <div class="share-card">
         <span>01</span>
-        <h3>Create</h3>
-        <p>Choose one of 40+ film stocks—or import a .cube 3D LUT—and dial it in live with the 2D Tone Pad and recipe sliders.</p>
+        <h3>Create on Phone or Mac</h3>
+        <p>Choose one of 40+ film stocks—or import a <code>.cube</code> 3D LUT—and dial it in live with the 2D Tone Pad and recipe sliders.</p>
       </div>
       <div class="share-card">
         <span>02</span>
-        <h3>Save</h3>
-        <p>Name your recipe and keep it ready in your film shelf for both the live viewfinder and Darkroom editing.</p>
+        <h3>Save to Your Film Shelf</h3>
+        <p>Name your recipe and keep it ready in your film shelf for both the live camera viewfinder and non-destructive Darkroom editing.</p>
       </div>
       <div class="share-card">
         <span>03</span>
-        <h3>Share &amp; Sync</h3>
-        <p>Generate a scannable QR Recipe Card to share with friends or sync 1:1 with <a href="/lab/" class="inline-link">NeoFilm Lab for macOS</a>. (Custom .cube LUT recipes stay local to your device.)</p>
+        <h3>Share &amp; Sync via QR Card</h3>
+        <p>Generate a scannable QR Recipe Card to share with friends or sync 1:1 with <a href="/lab/" class="inline-link">NeoFilm Lab for macOS</a>. (Custom <code>.cube</code> LUT recipes stay local to your device.)</p>
       </div>
     </div>
   </section>
 
-  <section class="section examples-section">
-    <div class="container examples-grid">
-      <div>
-        <span class="eyebrow">A few current profiles</span>
-        <h2>Designed as starting points.</h2>
-        <p>Names and availability may evolve as NeoFilm adds and refines its collection.</p>
+  <section class="section examples-section" id="stocks">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">40+ Film Stock Library</span>
+        <h2>Featured NeoFilm looks &amp; stock families.</h2>
+        <p>
+          Explore 13 photographed starting points below across our 40+ built-in looks—covering {stockFamilies.join(', ')}. Names and availability evolve as NeoFilm refines its library.
+        </p>
       </div>
-      <ul>{examples.map((name) => <li>{name}</li>)}</ul>
+
+      <div class="stock-cards">
+        {featuredStocks.map((stock) => (
+          <article class="stock-card">
+            <img
+              src={stock.thumb}
+              alt={`${stock.name} sample photograph graded with NeoFilm`}
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="stock-body">
+              <span class="stock-cat">{stock.category}</span>
+              <h3>{stock.name}</h3>
+              <p>{stock.notes}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="stock-footer-links">
+        <a href="/gallery/" class="btn-secondary">Filter all 47 sample photos in Gallery</a>
+        <a href="/features/" class="text-link">Explore full camera features</a>
+      </div>
     </div>
   </section>
 
   <section class="recipes-cta">
     <div class="container-narrow">
-      <h2>Build a reusable look.</h2>
-      <p>Get NeoFilm for Android or iPhone.</p>
+      <h2>Build a reusable film look today.</h2>
+      <p>Free to download on Android and iPhone, with 1:1 QR sync to <a href="/lab/" class="inline-link">NeoFilm Lab for macOS</a>.</p>
       <StoreBadgeButtons size="large" alignment="center" />
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .recipe-grid, .examples-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 9vw, 120px); }
-  .recipe-grid h2, .examples-grid h2 { margin: 12px 0 16px; }
+  .recipe-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 9vw, 120px); }
+  .recipe-grid h2 { margin: 12px 0 16px; }
+  .recipe-grid code, .control-groups code, .share-card code, .page-hero code { font-family: var(--font-mono); font-size: .88em; color: var(--color-text-primary); }
+  .inline-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
   .control-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .control-groups article, .share-card { padding: 24px; border: 1px solid var(--color-seam); border-radius: var(--radius-lg); background: var(--color-surface-chassis); }
   .control-groups h3, .share-card h3 { margin-bottom: 8px; }
   .control-groups p, .share-card p { font-size: .92rem; }
-  .inline-link { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
   .share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .share-card span { display: block; margin-bottom: 40px; color: var(--color-accent); font-family: var(--font-mono); font-size: .72rem; }
-  .examples-grid ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .examples-grid li { padding: 16px 18px; border-bottom: 1px solid var(--color-seam); color: var(--color-text-primary); font-family: var(--font-mono); font-size: .85rem; }
+  .stock-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .stock-card { overflow: hidden; border: 1px solid var(--color-seam); border-radius: var(--radius-lg); background: var(--color-surface-chassis); display: flex; flex-direction: column; }
+  .stock-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .stock-body { padding: 18px 20px 20px; }
+  .stock-cat { display: inline-block; margin-bottom: 6px; color: var(--color-accent-hover); font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+  .stock-body h3 { margin-bottom: 6px; font-size: 1.08rem; }
+  .stock-body p { font-size: .88rem; line-height: 1.55; }
+  .stock-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 32px; }
+  .stock-footer-links .text-link { margin-top: 0; }
   .recipes-cta { padding: 96px 0; border-top: 1px solid var(--color-seam); text-align: center; }
   .recipes-cta p { margin: 14px 0 28px; }
-  @media (max-width: 760px) { .recipe-grid, .examples-grid, .share-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { .control-groups, .examples-grid ul { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .stock-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .recipe-grid, .share-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 540px) { .control-groups, .stock-cards { grid-template-columns: 1fr; } }
 </style>

@@ -1,0 +1,184 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import StoreBadgeButtons from '../components/StoreBadgeButtons.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import type { FaqItem } from '../components/JsonLd.astro';
+import { siteConfig } from '../config/site';
+
+export interface RelatedGuide {
+  title: string;
+  href: string;
+  eyebrow: string;
+}
+
+export interface Props {
+  title: string;
+  headline: string;
+  description: string;
+  canonicalPath: string;
+  eyebrow: string;
+  readingTime: string;
+  publishedDate: string;
+  updatedDate?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ctaMode?: 'mobile' | 'mac';
+  faqItems?: FaqItem[];
+  relatedGuides?: RelatedGuide[];
+}
+
+const {
+  title,
+  headline,
+  description,
+  canonicalPath,
+  eyebrow,
+  readingTime,
+  publishedDate,
+  updatedDate = publishedDate,
+  ogImage = siteConfig.seo.defaultOgImage,
+  ogImageAlt = headline,
+  ctaMode = 'mobile',
+  faqItems = [],
+  relatedGuides = [],
+} = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Guides', url: '/guides/' },
+  { name: headline, url: canonicalPath },
+];
+
+const articleMeta = {
+  headline,
+  description,
+  url: canonicalPath,
+  image: ogImage,
+  datePublished: publishedDate,
+  dateModified: updatedDate,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  includeSmartBanner={ctaMode === 'mobile'}
+  breadcrumbs={breadcrumbs}
+  faqItems={faqItems}
+  articleMeta={articleMeta}
+>
+  <header class="page-hero guide-hero">
+    <div class="container-narrow">
+      <nav class="guide-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/guides/">Guides</a>
+      </nav>
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{headline}</h1>
+      <p class="lead">{description}</p>
+      <div class="guide-meta">
+        <span>By NeoFilm</span>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={updatedDate}>Updated December 6, 2026</time>
+      </div>
+    </div>
+  </header>
+
+  <div class="guide-wrap container-narrow">
+    <article class="guide-body">
+      <slot />
+    </article>
+
+    {faqItems.length > 0 && (
+      <section class="guide-faq" aria-labelledby="guide-faq-title">
+        <span class="eyebrow">Quick FAQ</span>
+        <h2 id="guide-faq-title">Common questions</h2>
+        <FaqAccordion items={faqItems} idPrefix="guide-faq" />
+      </section>
+    )}
+
+    <aside class="guide-cta">
+      {ctaMode === 'mac' ? (
+        <>
+          <span class="eyebrow">NeoFilm Lab for macOS</span>
+          <h2>Grade RAW &amp; film color on Mac—pay once ({siteConfig.stores.macLab.price}).</h2>
+          <p>Native Metal GPU editing for macOS 14+ with 40+ film stocks, local masking, and 1:1 QR Recipe Sync to iPhone and Android.</p>
+          <div class="cta-row">
+            <a
+              href={siteConfig.stores.macLab.url}
+              class="btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get NeoFilm Lab on Mac App Store
+            </a>
+            <a href="/lab/" class="btn-secondary">Explore NeoFilm Lab</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <span class="eyebrow">Try it in NeoFilm</span>
+          <h2>Shoot &amp; develop film looks on Android and iPhone.</h2>
+          <p>Free to download on Google Play and the App Store—100% on-device with no cloud photo uploads.</p>
+          <StoreBadgeButtons size="large" alignment="center" />
+        </>
+      )}
+    </aside>
+
+    {relatedGuides.length > 0 && (
+      <section class="related-guides" aria-labelledby="related-guides-title">
+        <h2 id="related-guides-title">More NeoFilm photography guides</h2>
+        <div class="related-grid">
+          {relatedGuides.map((guide) => (
+            <a href={guide.href} class="related-card">
+              <span class="eyebrow">{guide.eyebrow}</span>
+              <strong>{guide.title}</strong>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .guide-crumb { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--color-text-muted); font-family: var(--font-mono); font-size: .74rem; }
+  .guide-crumb a { color: var(--color-text-secondary); }
+  .guide-hero h1 { font-size: clamp(2.15rem, 5vw, 3.6rem); margin: 12px 0 18px; }
+  .guide-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; color: var(--color-text-muted); font-family: var(--font-mono); font-size: .76rem; }
+  .guide-wrap { padding: 56px 0 96px; }
+  .guide-body { color: var(--color-text-secondary); }
+  .guide-body :global(h2) { margin: 48px 0 14px; font-size: clamp(1.45rem, 3vw, 2rem); }
+  .guide-body :global(h2:first-child) { margin-top: 0; }
+  .guide-body :global(h3) { margin: 28px 0 10px; font-size: 1.18rem; }
+  .guide-body :global(p), .guide-body :global(ul), .guide-body :global(ol) { margin-bottom: 18px; }
+  .guide-body :global(ul), .guide-body :global(ol) { padding-left: 22px; }
+  .guide-body :global(li) { margin-bottom: 8px; }
+  .guide-body :global(a) { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
+  .guide-body :global(strong) { color: var(--color-text-primary); }
+  .guide-body :global(code) { padding: 1px 6px; border-radius: 5px; background: var(--color-surface-elevated); font-family: var(--font-mono); font-size: .86em; color: var(--color-text-primary); }
+  .guide-body :global(figure) { margin: 28px 0; overflow: hidden; border: 1px solid var(--color-seam); border-radius: var(--radius-lg); background: var(--color-surface-chassis); }
+  .guide-body :global(figure img) { width: 100%; height: auto; display: block; }
+  .guide-body :global(figure figcaption) { padding: 12px 16px; border-top: 1px solid var(--color-seam); font-family: var(--font-mono); font-size: .74rem; color: var(--color-text-muted); }
+  .guide-body :global(.tip-box) { margin: 26px 0; padding: 20px 22px; border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--color-surface-chassis); }
+  .guide-faq { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--color-seam); }
+  .guide-faq h2 { margin: 10px 0 22px; font-size: 1.75rem; }
+  .guide-cta { margin-top: 64px; padding: clamp(28px, 5vw, 42px); border: 1px solid rgba(255, 85, 0, .35); border-radius: var(--radius-xl); background: linear-gradient(150deg, rgba(255, 85, 0, .09), transparent 60%), var(--color-surface-chassis); text-align: center; }
+  .guide-cta h2 { margin: 10px 0 12px; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+  .guide-cta p { max-width: 560px; margin: 0 auto 24px; }
+  .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .related-guides { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--color-seam); }
+  .related-guides h2 { margin-bottom: 20px; font-size: 1.45rem; }
+  .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .related-card { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--color-seam); border-radius: var(--radius-lg); background: var(--color-surface-chassis); transition: border-color var(--transition-fast), transform var(--transition-fast); }
+  .related-card:hover { border-color: rgba(255, 85, 0, .5); transform: translateY(-2px); }
+  .related-card strong { color: var(--color-text-primary); font-size: 1rem; line-height: 1.35; }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+</style>

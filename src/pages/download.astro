@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { siteConfig } from '../config/site';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Official Download', url: '/download/' },
+];
+
+const faqItems = [
+  {
+    question: 'Is there an official NeoFilm APK download outside Google Play?',
+    answer:
+      'No. NeoFilm for Android is published exclusively on the official Google Play Store under package ID com.zerodev.neofilm. We do not offer standalone APK downloads or modded Pro APKs on third-party websites.',
+  },
+  {
+    question: 'Why should I avoid unofficial NeoFilm Mod APK or Pro APK files?',
+    answer:
+      'Third-party mod APKs are unsigned and modified outside ZEROdev’s control. They can contain malware or adware, fail Android Camera2/Bayer RAW sensor checks, lose access to future film stock updates, and cannot legally restore NeoFilm Pro entitlements.',
+  },
+  {
+    question: 'Is NeoFilm free to download on Android and iPhone?',
+    answer:
+      'Yes. Both the Android (Google Play) and iPhone (App Store) versions are free to download with starter film looks, live camera preview, Darkroom editing, and JPEG export. Optional NeoFilm Pro unlocks all 40+ film stocks, Bayer DNG RAW capture, custom .cube 3D LUTs, Body Shop, and unlimited batch export.',
+  },
+  {
+    question: 'How is NeoFilm Lab for macOS different from the mobile app?',
+    answer:
+      'NeoFilm Lab is a dedicated desktop RAW & film color grader for macOS 14+ (Apple Silicon & Intel) sold as a $9.99 one-time purchase on the Mac App Store—with no subscription. Recipes created in NeoFilm Lab sync 1:1 to iPhone and Android via scannable QR Recipe Cards.',
+  },
+];
+---
+
+<BaseLayout
+  title="Download NeoFilm Official App – Android, iPhone & Mac"
+  description="Download official NeoFilm free on Google Play (Android) and App Store (iPhone), or NeoFilm Lab for Mac. Check requirements, Free vs. Pro, and APK safety."
+  canonicalPath="/download/"
+  breadcrumbs={breadcrumbs}
+  faqItems={faqItems}
+>
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Official NeoFilm Downloads</span>
+      <h1>Download NeoFilm for Android, iPhone &amp; macOS.</h1>
+      <p class="lead">
+        Get the verified, privacy-first NeoFilm app directly from Google Play, the Apple App Store, or the Mac App Store. Free to download on mobile—no account required and zero cloud photo uploads.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="platforms-title">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Official Store Links</span>
+        <h2 id="platforms-title">Choose your platform.</h2>
+      </div>
+
+      <div class="platform-grid">
+        <article class="platform-card">
+          <div class="platform-top">
+            <span class="platform-tag">Android · Free Download</span>
+            <h3>NeoFilm for Android</h3>
+            <p>Live vintage film camera, custom recipes, Bayer DNG RAW capture on supported Camera2 devices, and mobile Darkroom.</p>
+          </div>
+          <dl class="specs">
+            <div><dt>Official Store</dt><dd>Google Play Store</dd></div>
+            <div><dt>Package ID</dt><dd><code>{siteConfig.stores.android.packageId}</code></dd></div>
+            <div><dt>Requirement</dt><dd>{siteConfig.stores.android.minTarget}</dd></div>
+            <div><dt>Pricing</dt><dd>Free download · Optional Pro (Annual or Lifetime)</dd></div>
+          </dl>
+          <a
+            href={siteConfig.stores.android.url}
+            class="store-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Get official NeoFilm for Android on Google Play"
+          >
+            <img
+              src="/images/badges/get_it_on_google_play.svg"
+              alt="Get it on Google Play"
+              width="156"
+              height="46"
+              decoding="async"
+            />
+          </a>
+        </article>
+
+        <article class="platform-card">
+          <div class="platform-top">
+            <span class="platform-tag">iPhone · Free Download</span>
+            <h3>NeoFilm for iPhone</h3>
+            <p>Full 40+ film stock engine, manual camera controls, DNG RAW capture, Control Center launch (iOS 18+), and mobile Studio.</p>
+          </div>
+          <dl class="specs">
+            <div><dt>Official Store</dt><dd>Apple App Store</dd></div>
+            <div><dt>Bundle ID</dt><dd><code>{siteConfig.stores.ios.bundleId}</code></dd></div>
+            <div><dt>Requirement</dt><dd>{siteConfig.stores.ios.minTarget}</dd></div>
+            <div><dt>Pricing</dt><dd>Free download · Optional Pro (Annual or Lifetime)</dd></div>
+          </dl>
+          <a
+            href={siteConfig.stores.ios.url}
+            class="store-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download official NeoFilm for iPhone on the App Store"
+          >
+            <img
+              src="/images/badges/download_on_app_store.svg"
+              alt="Download on the App Store"
+              width="156"
+              height="46"
+              decoding="async"
+            />
+          </a>
+        </article>
+
+        <article class="platform-card mac-card">
+          <div class="platform-top">
+            <span class="platform-tag accent">macOS · {siteConfig.stores.macLab.price} One-Time</span>
+            <h3>NeoFilm Lab for Mac</h3>
+            <p>Native Metal GPU camera RAW &amp; film color grading workbench with local masking and 1:1 QR Recipe Card sync to mobile.</p>
+          </div>
+          <dl class="specs">
+            <div><dt>Official Store</dt><dd>Mac App Store</dd></div>
+            <div><dt>Bundle ID</dt><dd><code>{siteConfig.stores.macLab.bundleId}</code></dd></div>
+            <div><dt>Requirement</dt><dd>{siteConfig.stores.macLab.minTarget}</dd></div>
+            <div><dt>Pricing</dt><dd>{siteConfig.stores.macLab.price} one-time · No subscription</dd></div>
+          </dl>
+          <div class="mac-actions">
+            <a
+              href={siteConfig.stores.macLab.url}
+              class="store-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download NeoFilm Lab on the Mac App Store"
+            >
+              <picture>
+                <source srcset="/images/badges/download_on_mac_app_store.webp" type="image/webp" />
+                <img
+                  src="/images/badges/download_on_mac_app_store.png"
+                  alt="Download on the Mac App Store"
+                  width="180"
+                  height="46"
+                  decoding="async"
+                />
+              </picture>
+            </a>
+            <a href="/lab/" class="text-link">Explore NeoFilm Lab</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section safety-section" id="apk-safety" aria-labelledby="safety-title">
+    <div class="container safety-grid">
+      <div>
+        <span class="eyebrow">Android Security &amp; Verification</span>
+        <h2 id="safety-title">Looking for the NeoFilm Android APK? Use Google Play.</h2>
+        <p>
+          Many Android photographers search for “NeoFilm APK” simply to install the Android app. To protect your device and photo library, NeoFilm is distributed <strong>exclusively through Google Play</strong> under developer <strong>{siteConfig.publisher.developer}</strong> (<code>{siteConfig.stores.android.packageId}</code>).
+        </p>
+      </div>
+      <div class="card">
+        <ul class="feature-list">
+          <li><strong>No official third-party or Mod APKs:</strong> Sites advertising “NeoFilm Mod APK” or “NeoFilm Pro APK” distribute unauthorized, tampered builds.</li>
+          <li><strong>Verified Google Play Protect signing:</strong> Installing from Google Play guarantees clean, unmodified code and automatic film stock and camera updates.</li>
+          <li><strong>Full hardware compatibility:</strong> Proper Camera2, Bayer DNG RAW, and multi-lens support rely on verified store builds and Play billing validation.</li>
+          <li><strong>Free to try first:</strong> You can install NeoFilm free and test the live viewfinder, starter stocks, and Darkroom before ever considering NeoFilm Pro.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="next-steps-title">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Explore Before Installing</span>
+        <h2 id="next-steps-title">See what NeoFilm can shoot and develop.</h2>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <h3>Sample Photo Gallery</h3>
+          <p>Inspect 47 real photographs graded with Kodachrome '64, Cine 800T, Vision 400D, Golden Gold 200, and Superia 400.</p>
+          <a href="/gallery/" class="text-link">Open sample gallery</a>
+        </article>
+        <article class="card">
+          <h3>Custom Film Recipes</h3>
+          <p>See how 2D Tone Pad, 8-channel HSL, halation, Mist diffusion, and custom <code>.cube</code> 3D LUTs work across devices.</p>
+          <a href="/film-recipes/" class="text-link">Explore film recipes</a>
+        </article>
+        <article class="card">
+          <h3>Help, RAW Setup &amp; FAQ</h3>
+          <p>Check camera permissions, enabling Bayer DNG RAW capture, and restoring NeoFilm Pro across devices.</p>
+          <a href="/support/" class="text-link">Visit support center</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section" aria-labelledby="download-faq-title">
+    <div class="container faq-grid">
+      <div class="section-heading">
+        <span class="eyebrow">Download FAQ</span>
+        <h2 id="download-faq-title">Common download questions.</h2>
+      </div>
+      <FaqAccordion items={faqItems} idPrefix="download-faq" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .platform-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .platform-card { padding: 28px; border: 1px solid var(--color-seam); border-radius: var(--radius-xl); background: var(--color-surface-chassis); display: flex; flex-direction: column; gap: 22px; }
+  .platform-card.mac-card { border-color: rgba(255, 85, 0, .35); background: linear-gradient(150deg, rgba(255, 85, 0, .08), transparent 60%), var(--color-surface-chassis); }
+  .platform-tag { display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface-elevated); color: var(--color-text-secondary); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
+  .platform-tag.accent { border-color: rgba(255, 85, 0, .45); background: var(--color-accent-subtle); color: var(--color-accent-hover); }
+  .platform-top h3 { font-size: 1.45rem; margin-bottom: 8px; }
+  .platform-top p { font-size: .94rem; }
+  .specs { display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid var(--color-seam); border-bottom: 1px solid var(--color-seam); margin-top: auto; }
+  .specs div { display: grid; gap: 2px; }
+  .specs dt { color: var(--color-text-muted); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
+  .specs dd { color: var(--color-text-primary); font-size: .88rem; }
+  .specs code, .safety-section code, .card code { font-family: var(--font-mono); font-size: .84em; color: var(--color-text-primary); }
+  .store-cta { display: inline-flex; width: fit-content; transition: transform var(--transition-fast), filter var(--transition-fast); }
+  .store-cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .store-cta img { height: 46px; width: auto; }
+  .mac-actions { display: flex; flex-direction: column; gap: 6px; }
+  .mac-actions .text-link { margin-top: 8px; font-size: .9rem; }
+  .safety-section { background: var(--color-surface-chassis); }
+  .safety-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(32px, 7vw, 88px); align-items: center; }
+  .safety-grid h2 { margin: 12px 0 16px; }
+  .safety-grid strong { color: var(--color-text-primary); }
+  .faq-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 70px; }
+  @media (max-width: 960px) { .platform-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) { .safety-grid, .faq-grid { grid-template-columns: 1fr; gap: 36px; } }
+</style>

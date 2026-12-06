@@ -9,8 +9,8 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="NeoFilm Darkroom & Studio – Linear RAW & Film Photo Editor"
-  description="Re-develop DNG RAW photos in linear space, swap film on past shots, and export high-resolution JPEGs, 35mm film strips, and multi-layout Studio collages on Android and iPhone."
+  title="NeoFilm Darkroom: Linear RAW & Vintage Film Photo Editor"
+  description="Edit gallery photos and re-develop DNG RAW files in linear space. Swap 40+ film stocks, add grain & halation, and export 35mm strips on Android & iPhone."
   canonicalPath="/darkroom/"
   breadcrumbs={breadcrumbs}
 >
@@ -18,12 +18,26 @@ const breadcrumbs = [
     <div class="container hero-layout">
       <div>
         <span class="eyebrow">Mobile Darkroom &amp; Studio</span>
-        <h1>A focused Darkroom for the photos you already have.</h1>
+        <h1>Mobile film Darkroom &amp; linear RAW photo editor.</h1>
         <p class="lead">
-          Import from your photo library, swap film stocks on past shots, re-develop DNG RAW negatives in linear space, and export—all on your device.
+          Import photos from your gallery, swap film stocks non-destructively on past shots, re-develop Bayer DNG RAW negatives in linear space, and export high-resolution frames or 35mm strips—100% offline on Android and iPhone.
         </p>
+        <div class="page-links">
+          <a href="/download/" class="btn-primary">Download NeoFilm</a>
+          <a href="/gallery/" class="btn-secondary">See Darkroom samples</a>
+        </div>
       </div>
-      <img src="/images/samples/sample-darkroom.jpg" alt="NeoFilm Darkroom editing interface" width="1080" height="2192" />
+      <picture>
+        <source srcset="/images/samples/darkroom-preview.webp" type="image/webp" />
+        <img
+          src="/images/samples/darkroom-preview.jpg"
+          alt="NeoFilm Mobile Darkroom interface on iPhone showing film stock canisters including K-GOLD, K-CHROME, and F-ETERNA with recipe, frame, crop, and adjust controls"
+          width="470"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
     </div>
   </header>
 
@@ -31,18 +45,18 @@ const breadcrumbs = [
     <div class="container workflow">
       <article>
         <span>01</span>
-        <h2>Import or swap film.</h2>
-        <p>Open any photo from your library—or any frame in your Studio roll—and switch film stocks non-destructively at any time.</p>
+        <h2>Import or swap film stocks.</h2>
+        <p>Open any JPEG, HEIC, or DNG RAW photo from your device library—or any frame in your Studio roll—and switch between 40+ color and monochrome film stocks non-destructively at any time.</p>
       </article>
       <article>
         <span>02</span>
-        <h2>Develop in full depth.</h2>
-        <p>Apply a saved recipe or refine Exposure, Highlights, Shadows, White Balance, curves, Mist, halation, and grain—with true linear RAW re-development on DNG files.</p>
+        <h2>Re-develop RAW in linear space.</h2>
+        <p>Apply a saved <a href="/film-recipes/" class="inline-link">custom film recipe</a> or refine Exposure, Highlights, Shadows, White Balance, 8-channel HSL, Tone Curves, Mist diffusion, halation, and silver-halide grain with true linear RAW re-development on DNG negatives.</p>
       </article>
       <article>
         <span>03</span>
-        <h2>Export your way.</h2>
-        <p>Save a high-quality JPEG, batch-export a whole roll, or assemble a 35mm film strip or multi-layout Studio collage.</p>
+        <h2>Export strips, borders &amp; rolls.</h2>
+        <p>Save individual high-quality JPEGs, batch-export an entire roll, or assemble a 35mm film strip or multi-layout Studio contact sheet ready for sharing or printing.</p>
       </article>
     </div>
   </section>
@@ -53,12 +67,17 @@ const breadcrumbs = [
         <span class="eyebrow">Output &amp; Studio</span>
         <h2>More than a single frame.</h2>
         <p>
-          NeoFilm Studio turns a roll into shareable contact sheets, editorial grids, and 35mm film strips—complete with customizable roll labels and print rebates.
+          NeoFilm Studio turns a roll into shareable contact sheets, editorial grids, and 35mm film strips—complete with customizable roll labels, print rebates, and optional EXIF stamps. Working on camera RAW files from a mirrorless or DSLR camera? Pair your workflow with <a href="/lab/" class="inline-link">NeoFilm Lab for macOS</a>.
         </p>
+        <div class="inline-links">
+          <a href="/features/" class="text-link">Explore live camera features</a>
+          <a href="/guides/dng-raw-film-camera-phone/" class="text-link">Read the DNG RAW guide</a>
+        </div>
       </div>
       <div class="card">
         <ul class="feature-list">
           <li>True linear RAW re-develop for captured and imported DNG files</li>
+          <li>Non-destructive film swap on past gallery shots and Studio frames</li>
           <li>Individual high-quality JPEG export and batch export (unlimited in Pro)</li>
           <li>8 Studio collage layouts: Split, Hero, Side, Stack, Grid, Editorial, Masonry, and 35mm Strip</li>
           <li>Custom roll labels, rebate styles (Clean, Portra Amber, Cine Red, Fuji Teal, B&amp;W Mono), and paper/dark/amber/slate themes</li>
@@ -71,9 +90,9 @@ const breadcrumbs = [
   <section class="privacy-note">
     <div class="container-narrow">
       <span class="eyebrow">On-device workflow</span>
-      <h2>Your photos stay in your workflow.</h2>
+      <h2>Your photos never leave your device.</h2>
       <p>
-        NeoFilm performs photo capture, RAW development, and editing on your device and does not upload your photo library to NeoFilm-operated servers. System photo and location permissions remain under your device controls.
+        NeoFilm performs photo capture, DNG RAW development, and Darkroom editing 100% locally on your phone without uploading your photo library to NeoFilm-operated servers. No account required.
       </p>
       <a href="/privacy/" class="text-link">Read the privacy policy</a>
     </div>
@@ -82,6 +101,7 @@ const breadcrumbs = [
   <section class="darkroom-cta">
     <div class="container-narrow">
       <h2>Develop your next frame.</h2>
+      <p>Free to download on Google Play and the App Store.</p>
       <StoreBadgeButtons size="large" alignment="center" />
     </div>
   </section>
@@ -89,7 +109,8 @@ const breadcrumbs = [
 
 <style>
   .hero-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 8vw, 100px); align-items: center; }
-  .hero-layout img { width: min(100%, 350px); height: auto; justify-self: center; border-radius: var(--radius-xl); }
+  .hero-layout picture { justify-self: center; }
+  .hero-layout img { width: min(100%, 350px); height: auto; border-radius: var(--radius-xl); }
   .workflow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
   .workflow article { padding-right: 28px; }
   .workflow article:not(:last-child) { border-right: 1px solid var(--color-seam); }
@@ -97,8 +118,10 @@ const breadcrumbs = [
   .workflow h2 { margin: 24px 0 13px; font-size: 1.55rem; }
   .formats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 9vw, 120px); align-items: center; }
   .formats-grid h2, .privacy-note h2 { margin: 12px 0 16px; }
+  .inline-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
   .privacy-note { padding: 90px 0; border-top: 1px solid var(--color-seam); text-align: center; background: var(--color-surface-chassis); }
   .darkroom-cta { padding: 90px 0; text-align: center; }
-  .darkroom-cta h2 { margin-bottom: 28px; }
+  .darkroom-cta h2 { margin-bottom: 12px; }
+  .darkroom-cta p { margin-bottom: 28px; }
   @media (max-width: 760px) { .hero-layout, .workflow, .formats-grid { grid-template-columns: 1fr; } .workflow article { padding: 0 0 28px; border-right: 0 !important; border-bottom: 1px solid var(--color-seam); } }
 </style>

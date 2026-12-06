@@ -1,0 +1,96 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { siteConfig } from '../../config/site';
+
+const faqItems = [
+  {
+    question: 'Is NeoFilm Lab a subscription or a one-time payment?',
+    answer:
+      'NeoFilm Lab is a $9.99 one-time purchase on the Mac App Store—no monthly or annual subscription required. Buy it once with your Apple Account and install it across your Macs.',
+  },
+  {
+    question: 'Which camera RAW formats does NeoFilm Lab support on macOS?',
+    answer:
+      'NeoFilm Lab supports native camera RAW files including Canon (.CR3, .CR2), Sony (.ARW), Nikon (.NEF), Fujifilm (.RAF), Adobe/mobile .DNG, Olympus (.ORF), and Panasonic (.RW2), plus JPEG, HEIC, PNG, and 16-bit TIFF.',
+  },
+  {
+    question: 'Can I sync looks built in NeoFilm Lab to my iPhone or Android phone?',
+    answer:
+      'Yes. Click Share / QR (⇧⌘S) in NeoFilm Lab to generate a scannable QR Recipe Card. Scanning it inside NeoFilm on iPhone or Android loads the exact same color science live in your phone camera.',
+  },
+];
+
+const relatedGuides = [
+  {
+    eyebrow: 'Analog Optics',
+    title: 'How to Get Authentic Film Halation & Black Mist Glow on Mobile and Mac',
+    href: '/guides/film-halation-mist-diffusion/',
+  },
+  {
+    eyebrow: '3D LUT Workflow',
+    title: 'How to Import Custom .cube 3D LUTs Into Your Phone Camera',
+    href: '/guides/custom-cube-3d-lut-camera-app/',
+  },
+];
+---
+
+<GuideLayout
+  title="One-Time-Purchase Film Photo Editor for macOS ($9.99)"
+  headline="Best One-Time-Purchase Analog Film Photo Editor for macOS (No Subscription)"
+  description="Need a native macOS RAW & film editor without monthly fees? See how NeoFilm Lab brings 40+ film stocks, Metal GPU speed, and QR sync to Mac ($9.99)."
+  canonicalPath="/guides/macos-film-photo-editor-no-subscription/"
+  eyebrow="macOS Film Grading"
+  readingTime="5 min read"
+  publishedDate="2026-12-06"
+  ogImage="/images/og/og-lab.jpg"
+  ogImageAlt="NeoFilm Lab for macOS – One-time purchase analog film and RAW photo editor"
+  ctaMode="mac"
+  faqItems={faqItems}
+  relatedGuides={relatedGuides}
+>
+  <h2>Why photographers are leaving subscription-only photo editors</h2>
+  <p>
+    If you shoot travel, street, or personal photography with a Fujifilm, Sony, Canon, Nikon, or Ricoh camera, paying recurring monthly subscriptions just to apply analog film color, grain, and simple local adjustments adds up quickly—and bulky cloud catalogs often slow down quick roll edits.
+  </p>
+  <p>
+    A dedicated, <strong>local-first macOS film darkroom</strong> should open camera RAW files instantly, render film color and halation smoothly on Metal GPU hardware, and let you own the tool with a single purchase.
+  </p>
+
+  <figure>
+    <img
+      src="/images/lab/lab-workbench-hero.webp"
+      alt="NeoFilm Lab macOS workbench showing a before and after split comparison on a Canon EOS R50 CR3 RAW photograph"
+      width="1600"
+      height="948"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>NeoFilm Lab on macOS: real-time Metal GPU before/after split grading on camera RAW files.</figcaption>
+  </figure>
+
+  <h2>What matters in a dedicated macOS analog film editor</h2>
+  <ul>
+    <li><strong>Native Apple Silicon &amp; Intel Metal speed:</strong> Real-time slider response for 24–60 MP RAW files (<code>.CR3</code>, <code>.ARW</code>, <code>.NEF</code>, <code>.RAF</code>, <code>.DNG</code>, 16-bit TIFF) without sluggish cloud syncing.</li>
+    <li><strong>True analog optical tools built in:</strong> Silver-halide grain, red-emulsion halation, highlight bloom, Black &amp; White Mist diffusion, starlight diffraction, and light leaks—without buying separate plugin packs.</li>
+    <li><strong>Selective local masking:</strong> Radial, Linear, and Subject masks with Ruby Overlay (<code>O</code>) and on-canvas handles for quick dodging, burning, and local color balance.</li>
+    <li><strong>Exhibition borders &amp; EXIF stamps:</strong> Classic, Gallery, Polaroid, and Keyline frames with optional camera, lens, aperture, shutter, and ISO metadata imprints.</li>
+    <li><strong>100% offline &amp; private:</strong> Photos stay on your Mac with no mandatory accounts or cloud lock-in.</li>
+  </ul>
+
+  <h2>The missing link: desktop-to-phone QR Recipe Sync</h2>
+  <p>
+    Most desktop film editors live in isolation from your phone. <a href="/lab/">NeoFilm Lab ({siteConfig.stores.macLab.price} one-time on the Mac App Store)</a> shares the exact same 40+ film stock engine and <a href="/film-recipes/">recipe color science</a> as the NeoFilm mobile app.
+  </p>
+  <p>
+    Dial in a custom look on a full-resolution camera RAW file on your MacBook or studio display, press <code>⇧⌘S</code> to generate a scannable <strong>QR Recipe Card</strong>, and scan it with NeoFilm on iPhone or Android. Your pocket camera immediately shoots live with the exact same color grade you created on Mac—keeping your DSLR and smartphone rolls visually cohesive.
+  </p>
+
+  <div class="tip-box">
+    <strong>Keyboard-first batch workflow:</strong> Organize shoots into collections, copy your film grade with <code>⇧⌘C</code>, paste across an entire roll with <code>⇧⌘V</code>, and toggle before/after split compare anytime with <code>\</code>.
+  </div>
+
+  <h2>Compare the NeoFilm ecosystem</h2>
+  <p>
+    Already using NeoFilm on mobile? Explore every screenshot and technical spec on the <a href="/lab/">NeoFilm Lab page</a>, inspect real graded frames in the <a href="/gallery/">Sample Gallery</a>, or grab official store links for all three platforms on our <a href="/download/">Official Download page</a>.
+  </p>
+</GuideLayout>

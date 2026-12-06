@@ -29,12 +29,19 @@ async function processAll() {
     const origStat = fs.statSync(srcPath);
     totalOrig += origStat.size;
 
-    // Generate responsive 1000px max thumbnail with high quality WebP
+    // Generate responsive 1000px and 600px thumbnails with high quality WebP
     await sharp(srcPath)
       .rotate()
       .resize(1000, 1000, { fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 82, effort: 5 })
       .toFile(destPath);
+
+    const dest600Path = path.join(outputDir, `${baseName}-600w.webp`);
+    await sharp(srcPath)
+      .rotate()
+      .resize(600, 600, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 80, effort: 5 })
+      .toFile(dest600Path);
 
     const thumbStat = fs.statSync(destPath);
     totalThumb += thumbStat.size;

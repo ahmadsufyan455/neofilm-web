@@ -9,7 +9,7 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
 <header class="site-header">
   <div class="container header-inner">
     <a href="/" class="brand" aria-label="NeoFilm home">
-      <img src="/images/logo/neofilm-icon.png" alt="" width="38" height="38" />
+      <img src="/images/logo/neofilm-icon-96.webp" alt="" width="38" height="38" decoding="async" />
       <span>NeoFilm</span>
     </a>
 
@@ -59,6 +59,10 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
             <strong>NeoFilm Lab (macOS)</strong>
             <span>Mac App Store · {siteConfig.stores.macLab.price} one-time</span>
           </a>
+          <a role="menuitem" href="/download/" class="menu-divider">
+            <strong>Official Downloads</strong>
+            <span>Requirements, Free vs. Pro &amp; store links</span>
+          </a>
         </div>
       </div>
 
@@ -71,8 +75,9 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="container" aria-label="Mobile navigation">
       {siteConfig.navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a href="/film-recipes/">Film recipes</a>
       <a href="/darkroom/">Darkroom</a>
+      <a href="/guides/">Guides</a>
+      <a href="/download/">Official Download</a>
       <div class="mobile-store-links">
         <a class="mobile-store-cta" href={siteConfig.stores.ios.url} target="_blank" rel="noopener noreferrer">Download on the App Store</a>
         <a class="mobile-store-cta secondary" href={siteConfig.stores.android.url} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>

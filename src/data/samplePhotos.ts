@@ -1,6 +1,7 @@
 /**
  * Sample photos showcased in the NeoFilm gallery.
- * Each entry tracks only the image assets, dimensions, and film stock name.
+ * Each entry tracks image assets (full, 1000w, and 600w WebP), dimensions,
+ * film stock name, and scene-accurate alt text for accessibility & Image Search.
  */
 
 export interface SamplePhoto {
@@ -8,6 +9,7 @@ export interface SamplePhoto {
   filename: string;
   src: string;
   thumbSrc: string;
+  thumbSrc600: string;
   filmProfile: string;
   width: number;
   height: number;
@@ -20,15 +22,15 @@ export interface FilmStockFilter {
   count: number;
 }
 
-const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
-  // Featured new sample photos (interleaved across film stocks for balanced masonry rhythm)
+const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc' | 'thumbSrc600'>[] = [
+  // Featured sample photos (interleaved across film stocks for balanced masonry rhythm)
   {
     id: 'sample-400d-1721',
     filename: 'sample-400d-img-1721.jpg',
     filmProfile: 'Vision Cinema 400D',
     width: 1000,
     height: 667,
-    alt: 'Sample photo processed with Vision Cinema 400D in NeoFilm',
+    alt: 'North Bridge Rd street sign and tree-lined urban intersection in Singapore graded with NeoFilm Vision Cinema 400D',
   },
   {
     id: 'sample-c800t-1592',
@@ -36,7 +38,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Neon Cine 800T',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Neon Cine 800T in NeoFilm',
+    alt: 'Illuminated waterfront pavilion and neon reflections at Marina Bay Singapore at night with red halation in NeoFilm Neon Cine 800T',
   },
   {
     id: 'sample-kgold-0464',
@@ -44,7 +46,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Golden Gold 200',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Golden Gold 200 in NeoFilm',
+    alt: 'Street sign and cyclists gathered at Nol Kilometer Yogyakarta in warm daylight graded with NeoFilm Golden Gold 200',
   },
   {
     id: 'sample-k64-2687',
@@ -52,7 +54,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: "Kodachrome '64",
     width: 1000,
     height: 750,
-    alt: "Sample photo processed with Kodachrome '64 in NeoFilm",
+    alt: "Panoramic view of Pertamina Mandalika International Circuit racetrack and coastal hills in Lombok graded with NeoFilm Kodachrome '64",
   },
   {
     id: 'sample-vchrome-0732',
@@ -60,7 +62,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Vintage Chrome 200',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Vintage Chrome 200 in NeoFilm',
+    alt: 'Orange and blue lakeside camping tents along a misty morning walkway graded with NeoFilm Vintage Chrome 200',
   },
   {
     id: 'sample-csun-1902',
@@ -68,7 +70,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Creamsicle Sun 160',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Creamsicle Sun 160 in NeoFilm',
+    alt: 'Coastal rock formations and rolling ocean waves framed from a rocky sea cave overhang graded with NeoFilm Creamsicle Sun 160',
   },
   {
     id: 'sample-c800t-1618',
@@ -76,7 +78,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Neon Cine 800T',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Neon Cine 800T in NeoFilm',
+    alt: 'Glowing Supertree Grove canopy and Marina Bay Sands towers illuminated at night in NeoFilm Neon Cine 800T',
   },
   {
     id: 'sample-400d-1726',
@@ -84,7 +86,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Vision Cinema 400D',
     width: 1000,
     height: 667,
-    alt: 'Sample photo processed with Vision Cinema 400D in NeoFilm',
+    alt: 'Heritage street signpost for CHIJMES Hall and Caldwell House under a leafy canopy in Singapore graded with NeoFilm Vision Cinema 400D',
   },
   {
     id: 'sample-kgold-0430',
@@ -92,7 +94,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Golden Gold 200',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Golden Gold 200 in NeoFilm',
+    alt: 'Cyclist riding along a sunlit tree-lined avenue in Yogyakarta graded with NeoFilm Golden Gold 200',
   },
   {
     id: 'sample-k64-2688',
@@ -100,7 +102,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: "Kodachrome '64",
     width: 1000,
     height: 750,
-    alt: "Sample photo processed with Kodachrome '64 in NeoFilm",
+    alt: "Calm turquoise tropical bay with coastal volcanic rocks and distant hills in Lombok graded with NeoFilm Kodachrome '64",
   },
   {
     id: 'sample-400d-1739',
@@ -108,7 +110,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Vision Cinema 400D',
     width: 1000,
     height: 667,
-    alt: 'Sample photo processed with Vision Cinema 400D in NeoFilm',
+    alt: 'Sprawling green rain tree foliage framing a white colonial facade in Singapore graded with NeoFilm Vision Cinema 400D',
   },
   {
     id: 'sample-c800t-1593',
@@ -116,7 +118,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Neon Cine 800T',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Neon Cine 800T in NeoFilm',
+    alt: 'Marina Bay Sands hotel towers glowing at night in electric purple and amber halation graded with NeoFilm Neon Cine 800T',
   },
   {
     id: 'sample-vchrome-0734',
@@ -124,7 +126,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Vintage Chrome 200',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Vintage Chrome 200 in NeoFilm',
+    alt: 'Misty mountain lake reflecting lakeside geometric resort chalets in cool morning fog graded with NeoFilm Vintage Chrome 200',
   },
   {
     id: 'sample-kgold-0500',
@@ -132,7 +134,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Golden Gold 200',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Golden Gold 200 in NeoFilm',
+    alt: 'Motion-panned motorized pedicab cruising through a lively Yogyakarta street graded with NeoFilm Golden Gold 200',
   },
   {
     id: 'sample-k64-2694',
@@ -140,7 +142,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: "Kodachrome '64",
     width: 1000,
     height: 750,
-    alt: "Sample photo processed with Kodachrome '64 in NeoFilm",
+    alt: "Rocky tidal shoreline looking across a white-sand tropical beach and coastal hills graded with NeoFilm Kodachrome '64",
   },
   {
     id: 'sample-csun-1932',
@@ -148,7 +150,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Creamsicle Sun 160',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Creamsicle Sun 160 in NeoFilm',
+    alt: 'Sunlit sandy beach and shallow reef tide pools along a tropical cove graded with NeoFilm Creamsicle Sun 160',
   },
   {
     id: 'sample-400d-1749',
@@ -156,7 +158,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Vision Cinema 400D',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Vision Cinema 400D in NeoFilm',
+    alt: 'Marina Bay Sands skyline framed above a classic heritage bridge and streetlamps in Singapore graded with NeoFilm Vision Cinema 400D',
   },
   {
     id: 'sample-c800t-1616',
@@ -164,7 +166,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Neon Cine 800T',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Neon Cine 800T in NeoFilm',
+    alt: 'Glowing waterfront glass pavilion sphere and downtown Singapore skyline reflected on dark water graded with NeoFilm Neon Cine 800T',
   },
   {
     id: 'sample-kgold-2015',
@@ -172,7 +174,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Golden Gold 200',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Golden Gold 200 in NeoFilm',
+    alt: 'Pedestrians crossing in front of the historic BNI heritage building at Yogyakarta city square graded with NeoFilm Golden Gold 200',
   },
   {
     id: 'sample-k64-2700',
@@ -180,7 +182,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: "Kodachrome '64",
     width: 1000,
     height: 750,
-    alt: "Sample photo processed with Kodachrome '64 in NeoFilm",
+    alt: "Dark volcanic shoreline boulders framing a bright crescent beach and palm-lined hills graded with NeoFilm Kodachrome '64",
   },
   {
     id: 'sample-400d-1750',
@@ -188,7 +190,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Vision Cinema 400D',
     width: 1000,
     height: 667,
-    alt: 'Sample photo processed with Vision Cinema 400D in NeoFilm',
+    alt: 'Traditional river cruise boats sailing along the Singapore River past Clarke Quay shophouses graded with NeoFilm Vision Cinema 400D',
   },
 
   // Existing gallery archive
@@ -198,7 +200,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Amber Transit 200',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Amber Transit 200 in NeoFilm',
+    alt: 'White hatchback and motorcyclist passing along an open countryside highway under clear skies graded with NeoFilm Amber Transit 200',
   },
   {
     id: 'photo-02',
@@ -206,7 +208,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Amber Transit 200',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Amber Transit 200 in NeoFilm',
+    alt: 'Cable-stayed suspension bridge pylon and steel walkway railing in golden afternoon light graded with NeoFilm Amber Transit 200',
   },
   {
     id: 'photo-bridge-walkway',
@@ -214,7 +216,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'Long pedestrian bridge walkway overlooking calm sea water under a wide blue sky graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-03',
@@ -222,7 +224,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Vista Color 200',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Vista Color 200 in NeoFilm',
+    alt: 'Warm beige colonial heritage facade against a vivid clear blue sky graded with NeoFilm Vista Color 200',
   },
   {
     id: 'photo-04',
@@ -230,7 +232,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'Suramadu Bridge pylon and diagonal stay cables rising against soft clouds graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-05',
@@ -238,7 +240,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'Red-hulled harbor tugboat cruising through turquoise port waters with shipping cranes behind graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-06',
@@ -246,7 +248,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 1000,
     height: 562,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'Blue upper deck of a sea ferry sailing across calm coastal waters toward distant islands graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-07',
@@ -254,7 +256,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'Open passenger ferry bow deck with white railings and deck lamps overlooking the ocean horizon graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-08',
@@ -262,7 +264,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'Foaming white ship wake trailing behind a passenger ferry across deep teal ocean water graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-09',
@@ -270,7 +272,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Instant Memory 600',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Instant Memory 600 in NeoFilm',
+    alt: 'Calm coastal estuary mirroring overhanging mangrove branches in soft golden-hour light graded with NeoFilm Instant Memory 600',
   },
   {
     id: 'photo-10',
@@ -278,7 +280,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Instant Memory 600',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Instant Memory 600 in NeoFilm',
+    alt: 'Silhouetted tropical palm trees and weathered branches against an overcast vintage sky graded with NeoFilm Instant Memory 600',
   },
   {
     id: 'photo-11',
@@ -286,7 +288,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Instant Memory 600',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Instant Memory 600 in NeoFilm',
+    alt: 'Elevated panorama overlooking dense green coastal mangroves stretching toward the sea horizon graded with NeoFilm Instant Memory 600',
   },
   {
     id: 'photo-12',
@@ -294,7 +296,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Instant Memory 600',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Instant Memory 600 in NeoFilm',
+    alt: 'Golden-orange sunset clouds reflected in a tranquil tropical lagoon framed by dark silhouettes graded with NeoFilm Instant Memory 600',
   },
   {
     id: 'photo-13',
@@ -302,7 +304,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'Fleet of passenger ferries anchored across deep blue strait waters with mountain islands behind graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-14',
@@ -310,7 +312,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'Distant white ferries crossing a misty tropical strait under soft afternoon clouds graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-15',
@@ -318,7 +320,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 1000,
     height: 428,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'Wide-angle hilltop panorama overlooking Mandalika racing circuit curves and coastal terrain graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-16',
@@ -326,7 +328,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Portra Warm 400',
     width: 1000,
     height: 429,
-    alt: 'Sample photo processed with Portra Warm 400 in NeoFilm',
+    alt: 'Curved coastal entrance monument and tall palm trees along a sunny roadside boulevard graded with NeoFilm Portra Warm 400',
   },
   {
     id: 'photo-17',
@@ -334,7 +336,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Superia 400',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Superia 400 in NeoFilm',
+    alt: 'White-sand tropical bay, turquoise shallows, and coastal headland framed by shoreline branches graded with NeoFilm Superia 400',
   },
   {
     id: 'photo-chinatown-market',
@@ -342,7 +344,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'FX Daily 400',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with FX Daily 400 in NeoFilm',
+    alt: 'Historic Singapore Chinatown shophouse balconies and bustling pedestrian market street graded with NeoFilm FX Daily 400',
   },
   {
     id: 'photo-18',
@@ -350,7 +352,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'FX Daily 400',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with FX Daily 400 in NeoFilm',
+    alt: 'River Valley Rd green street sign beneath a dense roadside tree and modern glass buildings in Singapore graded with NeoFilm FX Daily 400',
   },
   {
     id: 'photo-19',
@@ -358,7 +360,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Kodachrome 25',
     width: 1000,
     height: 750,
-    alt: 'Sample photo processed with Kodachrome 25 in NeoFilm',
+    alt: 'Sunlit red-brick seaside promenade lined with coconut palms and parked bicycles beside ocean waves graded with NeoFilm Kodachrome 25',
   },
   {
     id: 'photo-20',
@@ -366,7 +368,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Creamsicle Sun 160',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with Creamsicle Sun 160 in NeoFilm',
+    alt: 'Minimalist architectural close-up of symmetrical multi-pane white colonial windows graded with NeoFilm Creamsicle Sun 160',
   },
   {
     id: 'photo-21',
@@ -374,7 +376,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Creamsicle Sun 160',
     width: 800,
     height: 1000,
-    alt: 'Sample photo processed with Creamsicle Sun 160 in NeoFilm',
+    alt: 'National Gallery Singapore stone entrance monolith bathed in soft warm daylight graded with NeoFilm Creamsicle Sun 160',
   },
   {
     id: 'photo-22',
@@ -382,7 +384,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'Creamsicle Sun 160',
     width: 800,
     height: 1000,
-    alt: 'Sample photo processed with Creamsicle Sun 160 in NeoFilm',
+    alt: 'Pastel view of Marina Bay Sands behind a classic Singapore river bridge and ornate streetlamps graded with NeoFilm Creamsicle Sun 160',
   },
   {
     id: 'photo-23',
@@ -390,7 +392,7 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'FX Daily 400',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with FX Daily 400 in NeoFilm',
+    alt: 'Colorful yellow and pink heritage shophouses lining a narrow Chinatown lane in Singapore graded with NeoFilm FX Daily 400',
   },
   {
     id: 'photo-24',
@@ -398,15 +400,19 @@ const rawSamplePhotos: Omit<SamplePhoto, 'src' | 'thumbSrc'>[] = [
     filmProfile: 'FX Daily 400',
     width: 750,
     height: 1000,
-    alt: 'Sample photo processed with FX Daily 400 in NeoFilm',
+    alt: 'Vintage red-and-white Chinatown landmark building facade against an overcast sky graded with NeoFilm FX Daily 400',
   },
 ];
 
-export const samplePhotos: SamplePhoto[] = rawSamplePhotos.map((photo) => ({
-  ...photo,
-  src: `/images/photos/${photo.filename}`,
-  thumbSrc: `/images/photos/thumbs/${photo.filename.replace(/\.[^.]+$/, '')}.webp`,
-}));
+export const samplePhotos: SamplePhoto[] = rawSamplePhotos.map((photo) => {
+  const baseName = photo.filename.replace(/\.[^.]+$/, '');
+  return {
+    ...photo,
+    src: `/images/photos/${photo.filename}`,
+    thumbSrc: `/images/photos/thumbs/${baseName}.webp`,
+    thumbSrc600: `/images/photos/thumbs/${baseName}-600w.webp`,
+  };
+});
 
 const stockCounts = new Map<string, number>();
 for (const photo of samplePhotos) {

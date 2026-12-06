@@ -120,6 +120,7 @@ export const siteConfig: SiteConfig = {
   },
   navigation: [
     { label: 'Features', href: '/features/' },
+    { label: 'Film Recipes', href: '/film-recipes/' },
     { label: 'NeoFilm Lab', href: '/lab/' },
     { label: 'Gallery', href: '/gallery/' },
     { label: 'Support', href: '/support/' },
@@ -127,7 +128,7 @@ export const siteConfig: SiteConfig = {
   legal: {
     privacyEffectiveDate: 'August 3, 2026',
     termsEffectiveDate: 'August 3, 2026',
-    lastUpdated: 'December 5, 2026',
+    lastUpdated: 'December 6, 2026',
   },
   seo: {
     primaryPhrase: 'vintage film camera app for Android and iPhone',

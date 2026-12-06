@@ -1,0 +1,95 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqItems = [
+  {
+    question: 'What LUT format and file size does NeoFilm support?',
+    answer:
+      'NeoFilm Pro supports standard 3D .cube LUT files up to 20 MB on both Android and iPhone (and in NeoFilm Lab for macOS).',
+  },
+  {
+    question: 'Can I preview my custom .cube LUT live before taking a photo?',
+    answer:
+      'Yes. Once imported and saved as a custom canister in your film shelf, your .cube 3D LUT renders in real time through the NeoFilm camera viewfinder and can also be applied non-destructively in the Mobile Darkroom.',
+  },
+  {
+    question: 'Can custom .cube LUT recipes be shared via QR Recipe Cards?',
+    answer:
+      'Built-in film stock recipes sync 1:1 via scannable QR Recipe Cards across iPhone, Android, and macOS. Custom .cube LUT recipes remain local to your device because 3D lookup tables exceed QR code data capacity.',
+  },
+];
+
+const relatedGuides = [
+  {
+    eyebrow: 'Mobile RAW Capture',
+    title: 'How to Shoot 35mm Film Looks in Bayer DNG RAW on Android & iPhone',
+    href: '/guides/dng-raw-film-camera-phone/',
+  },
+  {
+    eyebrow: 'macOS Film Grading',
+    title: 'Best One-Time-Purchase Analog Film Photo Editor for macOS (No Subscription)',
+    href: '/guides/macos-film-photo-editor-no-subscription/',
+  },
+];
+---
+
+<GuideLayout
+  title="Import Custom .cube 3D LUTs Into Your Phone Camera"
+  headline="How to Import Custom .cube 3D LUTs Into Your Phone Camera (iOS & Android)"
+  description="Bring desktop .cube 3D LUTs into your live iPhone & Android viewfinder—with 0–150% intensity, 2D Tone Pad, custom canisters, and analog optics."
+  canonicalPath="/guides/custom-cube-3d-lut-camera-app/"
+  eyebrow="3D LUT Workflow"
+  readingTime="4 min read"
+  publishedDate="2026-12-06"
+  ogImage="/images/lab/lab-tone-pad.webp"
+  ogImageAlt="NeoFilm 2D Tone Pad and custom LUT intensity controls"
+  faqItems={faqItems}
+  relatedGuides={relatedGuides}
+>
+  <h2>Why shoot with a 3D LUT directly in your mobile camera?</h2>
+  <p>
+    Photographers and filmmakers often spend hours building a signature color look in DaVinci Resolve, Lightroom, or desktop grading tools—only to leave that look behind whenever they shoot casually on their phone. Exporting your grade as a standard <code>.cube</code> 3D LUT lets you carry the exact same color transformation straight into your pocket viewfinder.
+  </p>
+  <p>
+    Instead of guessing how a scene will look later in post, seeing your custom 3D LUT live helps you compose for shadows, contrast, and highlight color right at the moment you press the shutter.
+  </p>
+
+  <figure>
+    <img
+      src="/images/lab/lab-tone-pad.webp"
+      alt="NeoFilm 2D Tone Pad and Film Profile controls dialing tone depth and intensity"
+      width="1600"
+      height="803"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>Combine any built-in emulsion or imported .cube LUT with 0–150% Film Intensity and the 2D Tone Pad.</figcaption>
+  </figure>
+
+  <h2>Preparing your <code>.cube</code> LUT for mobile photography</h2>
+  <p>
+    For smooth skin tones and clean shadow transitions on phone captures, keep two quick technical guidelines in mind when exporting a LUT:
+  </p>
+  <ul>
+    <li><strong>Use Rec.709 / sRGB output LUTs:</strong> Phone camera previews and standard photos operate in display color space—avoid raw camera Log-to-Rec.709 technical conversion LUTs unless you specifically shoot flat inputs, as they will crush contrast on standard scenes.</li>
+    <li><strong>Keep files standard 3D <code>.cube</code> (up to 20 MB):</strong> Standard 17×17×17, 33×33×33, and 65×65×65 3D <code>.cube</code> files import cleanly into NeoFilm Pro on both Android and iPhone.</li>
+  </ul>
+
+  <h2>Step-by-step: importing and customizing a LUT in NeoFilm</h2>
+  <ol>
+    <li>Save your <code>.cube</code> file to your iPhone Files app or Android device storage.</li>
+    <li>Open NeoFilm’s <a href="/film-recipes/">Film Recipes</a> / Film Shelf editor and select <strong>Import .cube 3D LUT</strong>.</li>
+    <li>Assign a <strong>custom canister label</strong> so your personal LUT sits alongside NeoFilm’s 40+ built-in stocks.</li>
+    <li>Dial <strong>Film Intensity (0–150%)</strong> to tame strong cinema LUTs (65–85% often feels far more natural for everyday daylight stills).</li>
+    <li>Layer analog character—silver-halide grain, halation, Black &amp; White Mist diffusion, or print borders—and save as a reusable recipe.</li>
+  </ol>
+
+  <div class="tip-box">
+    <strong>Blending tip:</strong> If a desktop cinema LUT pushes shadows too cool or skin tones too green, pull <strong>Film Intensity</strong> down to ~75% and nudge warmth on the <strong>2D Tone Pad</strong> or <strong>8-channel HSL</strong> mixer before saving your recipe.
+  </div>
+
+  <h2>Using the same LUTs on macOS</h2>
+  <p>
+    If you also edit mirrorless or DSLR RAW files on Mac, <a href="/lab/">NeoFilm Lab for macOS</a> supports the same custom <code>.cube</code> 3D LUT import with real-time Metal GPU grading—and any recipe built from NeoFilm’s 40+ native stocks can be beamed directly between Mac, iPhone, and Android via a scannable QR Recipe Card.
+  </p>
+</GuideLayout>

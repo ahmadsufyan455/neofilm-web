@@ -1,6 +1,11 @@
 ---
 import SeoHead from '../components/SeoHead.astro';
-import JsonLd, { type BreadcrumbItem, type FaqItem } from '../components/JsonLd.astro';
+import JsonLd, {
+  type ArticleSchemaMeta,
+  type BreadcrumbItem,
+  type FaqItem,
+  type GallerySchemaImage,
+} from '../components/JsonLd.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '@vercel/analytics/astro';
@@ -15,10 +20,14 @@ export interface Props {
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
   includeSmartBanner?: boolean;
+  noindex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   faqItems?: FaqItem[];
+  includeSiteSchema?: boolean;
   includeAppSchema?: boolean;
   includeMacAppSchema?: boolean;
+  galleryImages?: GallerySchemaImage[];
+  articleMeta?: ArticleSchemaMeta;
 }
 
 const {
@@ -29,10 +38,14 @@ const {
   ogImageAlt,
   ogType,
   includeSmartBanner,
+  noindex = false,
   breadcrumbs = [],
   faqItems = [],
+  includeSiteSchema = false,
   includeAppSchema = false,
   includeMacAppSchema = false,
+  galleryImages = [],
+  articleMeta,
 } = Astro.props;
 ---
 
@@ -47,12 +60,21 @@ const {
       ogImageAlt={ogImageAlt}
       ogType={ogType}
       includeSmartBanner={includeSmartBanner}
+      noindex={noindex}
     />
 
+    {includeSiteSchema && (
+      <>
+        <JsonLd type="website" />
+        <JsonLd type="organization" />
+      </>
+    )}
     {includeAppSchema && <JsonLd type="application" />}
     {includeMacAppSchema && <JsonLd type="mac-application" />}
     {breadcrumbs.length > 0 && <JsonLd type="breadcrumb" breadcrumbs={breadcrumbs} />}
     {faqItems.length > 0 && <JsonLd type="faq" faqItems={faqItems} />}
+    {galleryImages.length > 0 && <JsonLd type="gallery" galleryImages={galleryImages} />}
+    {articleMeta && <JsonLd type="article" articleMeta={articleMeta} />}
   </head>
   <body>
     <!-- Accessibility Skip Link -->

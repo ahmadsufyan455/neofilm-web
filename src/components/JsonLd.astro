@@ -11,47 +11,140 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface Props {
-  type?: 'application' | 'mac-application' | 'breadcrumb' | 'faq';
-  breadcrumbs?: BreadcrumbItem[];
-  faqItems?: FaqItem[];
+export interface GallerySchemaImage {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
 }
 
-const { type = 'application', breadcrumbs = [], faqItems = [] } = Astro.props;
+export interface ArticleSchemaMeta {
+  headline: string;
+  description: string;
+  url: string;
+  image?: string;
+  datePublished: string;
+  dateModified: string;
+}
 
-// 1. MobileApplication Schema
+export interface Props {
+  type?: 'website' | 'organization' | 'application' | 'mac-application' | 'breadcrumb' | 'faq' | 'gallery' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  faqItems?: FaqItem[];
+  galleryImages?: GallerySchemaImage[];
+  articleMeta?: ArticleSchemaMeta;
+}
+
+const {
+  type = 'application',
+  breadcrumbs = [],
+  faqItems = [],
+  galleryImages = [],
+  articleMeta,
+} = Astro.props;
+
+const siteRootUrl = `${siteConfig.url}/`;
+
+const officialStoreUrls = [
+  siteConfig.stores.android.url,
+  ...(siteConfig.stores.ios.status === 'available' ? [siteConfig.stores.ios.url] : []),
+  ...(siteConfig.stores.macLab.status === 'available' ? [siteConfig.stores.macLab.url] : []),
+];
+
+// 1. WebSite Schema (Site Name & brand variant disambiguation)
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.name,
+  alternateName: ['Neo Film', 'NeoFilm Camera', 'NeoFilm App', 'neofilm.cam'],
+  url: siteRootUrl,
+  description: siteConfig.description,
+  inLanguage: 'en-US',
+};
+
+// 2. Organization Schema (Entity identity & official store links)
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteConfig.publisher.name,
+  legalName: siteConfig.publisher.developer,
+  alternateName: ['Neo Film', 'ZEROdev'],
+  url: siteRootUrl,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${siteConfig.url}/images/logo/neofilm-icon.png`,
+    width: 512,
+    height: 512,
+  },
+  email: siteConfig.supportEmail,
+  sameAs: officialStoreUrls,
+};
+
+// 3. MobileApplication Schema (Google Software App rich result eligible)
 const applicationSchema = {
   '@context': 'https://schema.org',
   '@type': 'MobileApplication',
   name: siteConfig.formalName,
-  alternateName: siteConfig.name,
+  alternateName: [siteConfig.name, 'Neo Film', 'NeoFilm App'],
   description: siteConfig.description,
   applicationCategory: 'PhotographyApplication',
-  operatingSystem: `${siteConfig.stores.android.minTarget}, ${siteConfig.stores.ios.minTarget}`,
-  url: siteConfig.url,
-  downloadUrl: [
+  operatingSystem: 'Android 8.0+, iOS 17.0+',
+  url: siteRootUrl,
+  installUrl: siteConfig.stores.android.url,
+  downloadUrl: siteConfig.stores.android.url,
+  sameAs: [
     siteConfig.stores.android.url,
     ...(siteConfig.stores.ios.status === 'available' ? [siteConfig.stores.ios.url] : []),
   ],
+  image: `${siteConfig.url}/images/og/og-image.jpg`,
+  screenshot: [
+    `${siteConfig.url}/images/samples/sample-portra.jpg`,
+    `${siteConfig.url}/images/samples/darkroom-preview.jpg`,
+  ],
+  featureList: [
+    '40+ color and monochrome film stocks',
+    'Bayer DNG RAW GPU capture on supported devices',
+    'Custom film recipes with 2D Tone Pad, 8-channel HSL, curves, grain, halation, and Mist diffusion',
+    'Custom .cube 3D LUT import',
+    'Linear RAW Mobile Darkroom and Studio collage layouts',
+    'QR Recipe Card sync with NeoFilm Lab for macOS',
+    '100% on-device private photo processing',
+  ],
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: `${siteConfig.url}/download/`,
+  },
   author: {
     '@type': 'Organization',
+    name: siteConfig.publisher.developer,
+    url: siteRootUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
     name: siteConfig.publisher.name,
-    url: siteConfig.url,
-  }
+    url: siteRootUrl,
+  },
 };
 
-// 2. macOS SoftwareApplication Schema (NeoFilm Lab)
+// 4. macOS SoftwareApplication Schema (NeoFilm Lab)
 const macApplicationSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'NeoFilm Lab',
-  alternateName: 'NeoFilm Lab for macOS',
+  alternateName: ['NeoFilm Lab for macOS', 'NeoFilm Lab for Mac'],
   description:
     'Native macOS photo editor and film-recipe workbench for the NeoFilm ecosystem. Develop camera RAW and high-resolution photos with 40+ film stocks, real-time Metal GPU grading, and QR recipe sync to iPhone and Android.',
   applicationCategory: 'PhotographyApplication',
   operatingSystem: 'macOS 14.0 or later',
+  softwareRequirements: 'macOS 14.0 (Sonoma) or later on Apple Silicon or Intel Mac',
   url: `${siteConfig.url}/lab/`,
+  installUrl: siteConfig.stores.macLab.url,
   downloadUrl: siteConfig.stores.macLab.url,
+  sameAs: [siteConfig.stores.macLab.url],
   image: `${siteConfig.url}/images/og/og-lab.jpg`,
   screenshot: [
     `${siteConfig.url}/images/lab/lab-workbench-hero.webp`,
@@ -60,6 +153,15 @@ const macApplicationSchema = {
     `${siteConfig.url}/images/lab/lab-masking.webp`,
     `${siteConfig.url}/images/lab/lab-framing.webp`,
     `${siteConfig.url}/images/lab/lab-qr-sync.webp`,
+  ],
+  featureList: [
+    '40+ calibrated analog film stocks and custom .cube 3D LUT import',
+    'Camera RAW support (CR3, CR2, ARW, NEF, RAF, DNG, ORF, RW2, HEIC, TIFF)',
+    'Real-time Metal GPU color grading with 2D Tone Pad and 8-channel HSL',
+    'Film grain, halation glow, Black & White Mist diffusion, starlight, and light leaks',
+    'Radial, Linear, and Subject local masking with Ruby Overlay',
+    '1:1 QR Recipe Card sync to NeoFilm on iPhone and Android',
+    'One-time purchase with no recurring subscription',
   ],
   offers: {
     '@type': 'Offer',
@@ -70,12 +172,17 @@ const macApplicationSchema = {
   },
   author: {
     '@type': 'Organization',
+    name: siteConfig.publisher.developer,
+    url: siteRootUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
     name: siteConfig.publisher.name,
-    url: siteConfig.url,
+    url: siteRootUrl,
   },
 };
 
-// 3. BreadcrumbList Schema
+// 5. BreadcrumbList Schema
 const breadcrumbSchema = breadcrumbs.length > 0 ? {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -83,11 +190,11 @@ const breadcrumbSchema = breadcrumbs.length > 0 ? {
     '@type': 'ListItem',
     position: index + 1,
     name: crumb.name,
-    item: crumb.url.startsWith('http') ? crumb.url : new URL(crumb.url, siteConfig.url).href
-  }))
+    item: crumb.url.startsWith('http') ? crumb.url : new URL(crumb.url, siteConfig.url).href,
+  })),
 } : null;
 
-// 4. FAQPage Schema
+// 6. FAQPage Schema
 const faqSchema = faqItems.length > 0 ? {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -96,11 +203,65 @@ const faqSchema = faqItems.length > 0 ? {
     name: item.question,
     acceptedAnswer: {
       '@type': 'Answer',
-      text: item.answer
-    }
-  }))
+      text: item.answer,
+    },
+  })),
+} : null;
+
+// 7. ImageGallery Schema (for /gallery/)
+const gallerySchema = galleryImages.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: 'NeoFilm Sample Photography Gallery',
+  description: 'Real photographs captured and graded with NeoFilm vintage film stocks on mobile and macOS.',
+  url: `${siteConfig.url}/gallery/`,
+  associatedMedia: galleryImages.slice(0, 24).map((img) => ({
+    '@type': 'ImageObject',
+    contentUrl: new URL(img.src, siteConfig.url).href,
+    description: img.alt,
+    caption: `${img.caption} — NeoFilm sample photograph`,
+    width: img.width,
+    height: img.height,
+  })),
+} : null;
+
+// 8. Article Schema (for /guides/*)
+const articleSchema = articleMeta ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: articleMeta.headline,
+  description: articleMeta.description,
+  url: new URL(articleMeta.url, siteConfig.url).href,
+  mainEntityOfPage: new URL(articleMeta.url, siteConfig.url).href,
+  image: new URL(articleMeta.image || siteConfig.seo.defaultOgImage, siteConfig.url).href,
+  datePublished: articleMeta.datePublished,
+  dateModified: articleMeta.dateModified,
+  author: {
+    '@type': 'Organization',
+    name: siteConfig.publisher.name,
+    url: siteRootUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.publisher.name,
+    url: siteRootUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteConfig.url}/images/logo/neofilm-icon.png`,
+      width: 512,
+      height: 512,
+    },
+  },
 } : null;
 ---
+
+{type === 'website' && (
+  <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+)}
+
+{type === 'organization' && (
+  <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+)}
 
 {type === 'application' && (
   <script type="application/ld+json" set:html={JSON.stringify(applicationSchema)} />
@@ -116,4 +277,12 @@ const faqSchema = faqItems.length > 0 ? {
 
 {type === 'faq' && faqSchema && (
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}
+
+{type === 'gallery' && gallerySchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(gallerySchema)} />
+)}
+
+{type === 'article' && articleSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 )}

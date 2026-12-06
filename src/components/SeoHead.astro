@@ -9,6 +9,7 @@ export interface Props {
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
   includeSmartBanner?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -18,12 +19,12 @@ const {
   ogImage = siteConfig.seo.defaultOgImage,
   ogImageAlt = 'NeoFilm vintage film camera and photo editor for Android, iPhone, and macOS',
   ogType = 'website',
-  // Disabled by default while iOS app is under Apple review
-  includeSmartBanner = false,
+  includeSmartBanner = true,
+  noindex = false,
 } = Astro.props;
 
-// Ensure full canonical URL
-const canonicalUrl = new URL(canonicalPath, siteConfig.url).href;
+// Ensure full canonical URL (skipped on noindex pages such as 404)
+const canonicalUrl = canonicalPath ? new URL(canonicalPath, siteConfig.url).href : new URL('/', siteConfig.url).href;
 const fullOgImage = new URL(ogImage, siteConfig.url).href;
 ---
 
@@ -34,10 +35,15 @@ const fullOgImage = new URL(ogImage, siteConfig.url).href;
 <!-- Page Meta -->
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalUrl} />
+{noindex ? (
+  <meta name="robots" content="noindex, follow" />
+) : (
+  <link rel="canonical" href={canonicalUrl} />
+)}
 
-<!-- Favicon & Web App Manifest -->
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<!-- Favicon & Web App Manifest (48px/96px PNG prioritized for Google Search) -->
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 <link rel="shortcut icon" href="/favicon.ico" />
@@ -45,15 +51,16 @@ const fullOgImage = new URL(ogImage, siteConfig.url).href;
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#141416" />
 
-<!-- Apple Smart App Banner -->
-{includeSmartBanner && (
+<!-- Apple Smart App Banner (iOS Safari direct install prompt) -->
+{includeSmartBanner && !noindex && siteConfig.stores.ios.status === 'available' && (
   <meta name="apple-itunes-app" content={`app-id=${siteConfig.stores.ios.appId}`} />
 )}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={ogType} />
-<meta property="og:site_name" content={siteConfig.formalName} />
-<meta property="og:url" content={canonicalUrl} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content={siteConfig.name} />
+{!noindex && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={fullOgImage} />
@@ -63,10 +70,11 @@ const fullOgImage = new URL(ogImage, siteConfig.url).href;
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content={canonicalUrl} />
+{!noindex && <meta name="twitter:url" content={canonicalUrl} />}
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={fullOgImage} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
 {siteConfig.seo.twitterHandle && (
   <meta name="twitter:site" content={siteConfig.seo.twitterHandle} />
 )}

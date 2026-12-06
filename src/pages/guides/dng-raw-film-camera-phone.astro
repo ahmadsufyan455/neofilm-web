@@ -1,0 +1,107 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqItems = [
+  {
+    question: 'Does every Android phone and iPhone support Bayer DNG RAW capture in NeoFilm?',
+    answer:
+      'Bayer DNG RAW capture requires NeoFilm Pro and hardware support on the active lens. Most main wide lenses on modern iPhones and Camera2-capable Android phones support DNG RAW, while front cameras and some auxiliary telephoto lenses remain JPEG-only.',
+  },
+  {
+    question: 'Why does a film filter look better on a DNG RAW photo than a standard phone JPEG?',
+    answer:
+      'Standard phone JPEGs already bake in heavy sharpening, local HDR tone mapping, and clipped highlights. Developing from a linear Bayer DNG negative bypasses aggressive phone oversharpening so film highlight roll-off, grain, and halation behave far more naturally.',
+  },
+  {
+    question: 'Can I switch film stocks after shooting in RAW?',
+    answer:
+      'Yes. Open your saved DNG negative inside NeoFilm’s Mobile Darkroom to re-develop it in linear space with any of the 40+ film stocks or custom recipes without re-compressing a baked JPEG.',
+  },
+];
+
+const relatedGuides = [
+  {
+    eyebrow: '3D LUT Workflow',
+    title: 'How to Import Custom .cube 3D LUTs Into Your Phone Camera',
+    href: '/guides/custom-cube-3d-lut-camera-app/',
+  },
+  {
+    eyebrow: 'Analog Optics',
+    title: 'How to Get Authentic Film Halation & Black Mist Glow on Mobile and Mac',
+    href: '/guides/film-halation-mist-diffusion/',
+  },
+];
+---
+
+<GuideLayout
+  title="Shoot 35mm Film Looks in DNG RAW on Android & iPhone"
+  headline="How to Shoot 35mm Film Looks in Bayer DNG RAW on Android & iPhone"
+  description="Learn why linear Bayer DNG RAW beats over-processed phone JPEGs for vintage film photography, and how to capture and re-develop RAW negatives in NeoFilm."
+  canonicalPath="/guides/dng-raw-film-camera-phone/"
+  eyebrow="Mobile RAW Capture"
+  readingTime="5 min read"
+  publishedDate="2026-12-06"
+  faqItems={faqItems}
+  relatedGuides={relatedGuides}
+>
+  <h2>Why standard smartphone photos fight the 35mm film aesthetic</h2>
+  <p>
+    Most modern smartphones apply multi-frame HDR stacking, aggressive edge sharpening, and plastic noise reduction before saving a JPEG. When you drop a vintage preset on top of an already-sharpened JPEG, bright skies clip abruptly, shadows look muddy, and grain sits on top of digital halos instead of blending into the image.
+  </p>
+  <p>
+    Shooting pure <strong>Bayer DNG RAW</strong> captures linear sensor data directly from your phone’s main camera before heavy computational sharpening happens. That extra headroom makes a dramatic difference when you emulate classic emulsions like <strong>Portra Warm 400</strong>, <strong>Kodachrome '64</strong>, or <strong>Vision Cinema 400D</strong>.
+  </p>
+
+  <figure>
+    <picture>
+      <source srcset="/images/samples/sample-portra-1024.webp" type="image/webp" />
+      <img
+        src="/images/samples/sample-portra.jpg"
+        alt="Bridge photograph developed with NeoFilm Portra Warm 400 showing natural highlight roll-off"
+        width="1384"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+    <figcaption>Linear RAW development preserves soft highlight roll-off and smooth sky gradients under film color science.</figcaption>
+  </figure>
+
+  <h2>How to enable Bayer DNG RAW capture in NeoFilm</h2>
+  <p>
+    NeoFilm defaults to fast JPEG capture so you can start shooting immediately. On supported Android and iPhone lenses (with NeoFilm Pro), switching to pure Bayer RAW takes two taps:
+  </p>
+  <ol>
+    <li>Open <strong>Settings (Mechanics)</strong> inside the NeoFilm camera.</li>
+    <li>Navigate to <strong>Capture Engine → Image Format</strong> and switch from <strong>JPEG</strong> to <strong>RAW</strong>.</li>
+    <li>Optionally enable <strong>Highlight-Weighted Metering</strong> in the viewfinder to protect bright skies and sunlit highlights—just like metering for slide or negative film.</li>
+  </ol>
+
+  <div class="tip-box">
+    <strong>Pro tip for bright daylight:</strong> Pair <strong>Highlight-Weighted Metering</strong> with Bayer DNG RAW when shooting high-contrast street scenes. NeoFilm’s GPU capture pipeline includes highlight reconstruction and noise-aware chroma denoise so you can lift shadows cleanly later without blowing out specular highlights.
+  </div>
+
+  <h2>Where your DNG negatives are stored</h2>
+  <ul>
+    <li><strong>Android:</strong> Saved directly to <code>Pictures/NeoFilm</code> and indexed by your system gallery.</li>
+    <li><strong>iPhone:</strong> When Auto-Save to Gallery is enabled, saved into Apple Photos and organized in the <strong>Neofilm</strong> album.</li>
+  </ul>
+  <p>
+    Everything stays 100% on your device—no cloud upload wait times and no compression surprises.
+  </p>
+
+  <h2>Re-developing DNG files in the linear Mobile Darkroom</h2>
+  <p>
+    Because your DNG negative stores unprocessed sensor latitude, opening it later in the <a href="/darkroom/">NeoFilm Darkroom</a> lets you re-develop the frame in true linear space:
+  </p>
+  <ul>
+    <li><strong>Non-destructive film swapping:</strong> Compare daylight negative stocks against archival slide or tungsten cinema stocks on the exact same raw capture.</li>
+    <li><strong>2D Tone Pad &amp; 8-channel HSL:</strong> Fine-tune palette warmth and shadow density without color banding.</li>
+    <li><strong>Desktop handoff:</strong> Want a larger screen and local Radial/Linear/Subject masking? AirDrop or transfer your DNG file to <a href="/lab/">NeoFilm Lab for macOS</a> and sync the resulting recipe back to your phone via QR card.</li>
+  </ul>
+
+  <h2>Next steps</h2>
+  <p>
+    Ready to build a signature RAW film workflow? Explore all manual controls on our <a href="/features/">Features page</a>, inspect real results in the <a href="/gallery/">Sample Gallery</a>, or check hardware notes in <a href="/support/">NeoFilm Support</a>.
+  </p>
+</GuideLayout>

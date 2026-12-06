@@ -5,7 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="Page Not Found – NeoFilm"
   description="The NeoFilm page you requested could not be found."
-  canonicalPath="/404"
+  noindex={true}
+  includeSmartBanner={false}
 >
   <section class="not-found">
     <div class="container-narrow">
